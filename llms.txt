@@ -1,0 +1,38 @@
+# Trade Reception (AI Website Receptionist)
+
+> An AI website receptionist for local trade businesses (plumbing, HVAC, electrical, roofing, garage door). It answers website visitors' questions from an owner-approved script and captures callback requests (name, phone, job type, urgency) that are emailed to the owner. $299/month or $2,990/year, month-to-month, no contract. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
+
+Key facts:
+- Clearly labeled as AI; never poses as a person.
+- Answers only owner-approved facts: services, service area, hours, emergency policy, fixed prices the owner supplies.
+- Points emergencies to the business's own phone number; does not dispatch.
+- Not included: phone answering, SMS, calendar booking, live human agents, guaranteed lead volume.
+- No payment until the owner approves the setup plan; full refund if setup cannot start; cancel anytime.
+
+## Main pages
+- [Home](https://ericmurrayy.github.io/ai-website-receptionist/): overview, live demo, pricing
+- [How it works and pricing](https://ericmurrayy.github.io/ai-website-receptionist/product.html)
+- [Live demo](https://ericmurrayy.github.io/ai-website-receptionist/try.html): working chat demo for a fictional plumbing company
+- [FAQ](https://ericmurrayy.github.io/ai-website-receptionist/faq.html)
+- [Get started](https://ericmurrayy.github.io/ai-website-receptionist/contact.html): intake form, reply within one business day
+
+## Industries
+- [An AI website receptionist for plumbers](https://ericmurrayy.github.io/ai-website-receptionist/for-plumbers.html)
+- [An AI website receptionist for HVAC companies](https://ericmurrayy.github.io/ai-website-receptionist/for-hvac.html)
+- [An AI website receptionist for electricians](https://ericmurrayy.github.io/ai-website-receptionist/for-electricians.html)
+- [An AI website receptionist for roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers.html)
+- [An AI website receptionist for garage door companies](https://ericmurrayy.github.io/ai-website-receptionist/for-garage-door.html)
+
+## Guides and tools
+- [12 questions your trade website should answer after hours](https://ericmurrayy.github.io/ai-website-receptionist/guide-after-hours-website-questions.html): The questions homeowners ask before they call, and how to answer each one clearly.
+- [Contact form vs. website chat for contractors](https://ericmurrayy.github.io/ai-website-receptionist/guide-contact-form-vs-chat.html): What each one does well, where each falls short, and how to choose.
+- [AI website chat for contractors: what it should and shouldn't do](https://ericmurrayy.github.io/ai-website-receptionist/guide-ai-chat-for-contractors.html): A practical, honest checklist for using AI on a trade business website.
+- [Missed-lead calculator](https://ericmurrayy.github.io/ai-website-receptionist/calculator.html): free revenue-at-stake estimator
+
+## Policies
+- [Terms](https://ericmurrayy.github.io/ai-website-receptionist/terms.html)
+- [Privacy](https://ericmurrayy.github.io/ai-website-receptionist/privacy.html)
+- [Refunds](https://ericmurrayy.github.io/ai-website-receptionist/refund.html)
+
+## Related
+- [GBP Review Care](https://ericmurrayy.github.io/gbp-review-care/): Google review replies and Business Profile upkeep, $249/month
