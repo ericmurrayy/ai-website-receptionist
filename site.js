@@ -54,6 +54,13 @@
   if (log) {
     var input = $('demo-text'), form = $('demo-form'), chips = $('demo-chips');
     var state = { mode: null, lead: {} };
+    var pending = false, replyTimer = null, conversation = 0;
+    var sendButton = form.querySelector('button[type="submit"]'), placeholder = input.placeholder;
+    function setPending(value) {
+      pending = value; input.disabled = value; sendButton.disabled = value;
+      input.placeholder = value ? 'Demo is replying… Please wait.' : placeholder;
+      log.setAttribute('aria-busy', value ? 'true' : 'false');
+    }
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
       { k: ['emergency', 'burst', 'flood', 'flooding', 'gas', 'no heat', 'urgent', 'asap'], a: "This is a fictional demo and cannot provide emergency help or dispatch anyone. For an actual emergency, contact your local emergency services or a qualified professional.", chips: ['Request a callback', 'What areas do you cover?'] },
@@ -88,9 +95,16 @@
       });
     }
     function botSay(text, list, cb) {
-      var t = bubble('<i></i><i></i><i></i>', 'bot typing');
-      setChips([]);
-      setTimeout(function () { t.remove(); bubble(esc(text).replace(/\n/g, '<br>')); setChips(list); if (cb) cb(); }, reduce ? 50 : 650 + Math.min(900, text.length * 8));
+      var turn = conversation, restoreFocus = form.contains(document.activeElement) || chips.contains(document.activeElement);
+      setPending(true);
+      var t = bubble('Demo is replying…', 'bot typing');
+      setChips(['Start over']);
+      replyTimer = setTimeout(function () {
+        if (turn !== conversation) return;
+        replyTimer = null; t.remove(); bubble(esc(text).replace(/\n/g, '<br>')); setChips(list); if (cb) cb();
+        setPending(false);
+        if (restoreFocus && document.activeElement === document.body) input.focus({ preventScroll: true });
+      }, reduce ? 50 : 650 + Math.min(900, text.length * 8));
     }
     function askStep(i) {
       state.step = i; var s = STEPS[i];
@@ -111,7 +125,11 @@
     }
     function answer(q) {
       var t = q.toLowerCase();
-      if (t === 'start over') { log.innerHTML = ''; state = { mode: null, lead: {} }; greet(); return; }
+      if (t === 'start over') {
+        conversation++; clearTimeout(replyTimer); replyTimer = null;
+        setPending(false); log.innerHTML = ''; setChips([]);
+        state = { mode: null, lead: {} }; greet(); return;
+      }
       if (state.mode === 'lead') {
         var key = STEPS[state.step][0];
         if (key === 'phone' && (t.replace(/\D/g, '').length < 7)) { botSay("That doesn't look like a full phone number. Could you double-check it? (In this demo, any made-up number works.)"); return; }
@@ -133,6 +151,7 @@
     }
     function send(text) {
       text = (text || '').trim(); if (!text) return;
+      if (pending && text.toLowerCase() !== 'start over') return;
       if (!started) { started = true; }
       bubble(esc(text), 'me'); input.value = ''; answer(text);
     }
