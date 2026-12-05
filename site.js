@@ -156,12 +156,15 @@
       bubble(esc(text), 'me'); input.value = ''; answer(text);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
-    function greet() {
+    function greet(immediate) {
       var s = document.createElement('div'); s.className = 'sys'; s.textContent = 'Live demo · fictional business'; log.appendChild(s);
-      botSay("Hi! This is a scripted browser-only demo for a fictional plumbing business. Ask about its example services or preview a callback request; nothing will be sent.", ['Do you cover Lowell?', 'Is this an emergency?', 'How much is a visit?', 'Request a callback']);
+      var text = "Hi! This is a scripted browser-only demo for a fictional plumbing business. Ask about its example services or preview a callback request; nothing will be sent.";
+      var suggestions = ['Do you cover Lowell?', 'Is this an emergency?', 'How much is a visit?', 'Request a callback'];
+      if (immediate) { bubble(esc(text)); setChips(suggestions); }
+      else botSay(text, suggestions);
     }
     var started = false;
-    function start() { if (!started) { started = true; greet(); } }
+    function start() { if (!started) { started = true; greet(true); } }
     input.addEventListener('focus', start);
     setTimeout(function () { var r = log.getBoundingClientRect(); if (r.top < innerHeight) start(); }, 1200);
     if ('IntersectionObserver' in window) {
