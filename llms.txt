@@ -4,7 +4,7 @@
 
 Key facts:
 - Clearly labeled as AI; never poses as a person.
-- Answers only owner-approved facts: services, service area, hours, emergency policy, fixed prices the owner supplies.
+- The proposed setup uses an owner-approved answer script for services, service area, hours, urgent contact rules and any fixed rates the owner supplies. AI can still make mistakes.
 - For immediate danger, plan guidance directing visitors to appropriate emergency services; provide a verified business contact separately for urgent service. Chat is not emergency dispatch.
 - Not included: phone answering, SMS, calendar booking, live human agents, guaranteed lead volume.
 - No payment until the owner approves the setup plan; monthly service may be cancelled anytime; see the refund policy for no-start and annual terms.
@@ -30,7 +30,7 @@ Key facts:
 - [An AI website receptionist for house cleaning companies](https://ericmurrayy.github.io/ai-website-receptionist/for-house-cleaning.html)
 
 ## Guides and tools
-- [12 questions your trade website should answer after hours](https://ericmurrayy.github.io/ai-website-receptionist/guide-after-hours-website-questions.html): The questions homeowners ask before they call, and how to answer each one clearly.
+- [12 questions your trade website should answer after hours](https://ericmurrayy.github.io/ai-website-receptionist/guide-after-hours-website-questions.html): The questions homeowners ask before they call, and how to answer each one clearly. Includes a free [printable owner facts worksheet (PDF)](https://ericmurrayy.github.io/ai-website-receptionist/owner-facts-worksheet.pdf) for services, area, hours and contact routes.
 - [Contact form vs. website chat for contractors](https://ericmurrayy.github.io/ai-website-receptionist/guide-contact-form-vs-chat.html): What each one does well, where each falls short, and how to choose.
 - [AI website chat for contractors: what it should and shouldn't do](https://ericmurrayy.github.io/ai-website-receptionist/guide-ai-chat-for-contractors.html): A practical, honest checklist for using AI on a trade business website.
 - [How fast should contractors respond to website leads?](https://ericmurrayy.github.io/ai-website-receptionist/guide-respond-to-website-leads-fast.html): A practical way to plan and follow up on website inquiries.
