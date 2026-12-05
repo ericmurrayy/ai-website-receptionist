@@ -5,14 +5,14 @@
 Key facts:
 - Clearly labeled as AI; never poses as a person.
 - Answers only owner-approved facts: services, service area, hours, emergency policy, fixed prices the owner supplies.
-- Points emergencies to the business's own phone number; does not dispatch.
+- For immediate danger, plan guidance directing visitors to appropriate emergency services; provide a verified business contact separately for urgent service. Chat is not emergency dispatch.
 - Not included: phone answering, SMS, calendar booking, live human agents, guaranteed lead volume.
 - No payment until the owner approves the setup plan; full refund if setup cannot start. Monthly service may be cancelled anytime; see the refund policy for annual terms.
 
 ## Main pages
-- [Home](https://ericmurrayy.github.io/ai-website-receptionist/): overview, live demo, pricing
+- [Home](https://ericmurrayy.github.io/ai-website-receptionist/): overview, scripted preview, pricing
 - [How it works and pricing](https://ericmurrayy.github.io/ai-website-receptionist/product.html)
-- [Live demo](https://ericmurrayy.github.io/ai-website-receptionist/try.html): working chat demo for a fictional plumbing company
+- [Scripted preview](https://ericmurrayy.github.io/ai-website-receptionist/try.html): browser-only example for a fictional plumbing company; no callback request is submitted
 - [FAQ](https://ericmurrayy.github.io/ai-website-receptionist/faq.html)
 - [Get started](https://ericmurrayy.github.io/ai-website-receptionist/contact.html): intake form to discuss a setup plan
 
