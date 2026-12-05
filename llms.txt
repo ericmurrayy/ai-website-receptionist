@@ -31,8 +31,8 @@ Key facts:
 - [12 questions your trade website should answer after hours](https://ericmurrayy.github.io/ai-website-receptionist/guide-after-hours-website-questions.html): The questions homeowners ask before they call, and how to answer each one clearly.
 - [Contact form vs. website chat for contractors](https://ericmurrayy.github.io/ai-website-receptionist/guide-contact-form-vs-chat.html): What each one does well, where each falls short, and how to choose.
 - [AI website chat for contractors: what it should and shouldn't do](https://ericmurrayy.github.io/ai-website-receptionist/guide-ai-chat-for-contractors.html): A practical, honest checklist for using AI on a trade business website.
-- [How fast should contractors respond to website leads?](https://ericmurrayy.github.io/ai-website-receptionist/guide-respond-to-website-leads-fast.html): Why the first hour matters, and a simple system for calling back every request quickly.
-- [Trade website conversion checklist: 15 fixes for more callbacks](https://ericmurrayy.github.io/ai-website-receptionist/guide-trade-website-conversion-checklist.html): Small, free changes that turn more of your existing visitors into calls and callback requests.
+- [How fast should contractors respond to website leads?](https://ericmurrayy.github.io/ai-website-receptionist/guide-respond-to-website-leads-fast.html): A practical way to plan and follow up on website inquiries.
+- [Trade website conversion checklist: 15 fixes for more callbacks](https://ericmurrayy.github.io/ai-website-receptionist/guide-trade-website-conversion-checklist.html): Practical website changes that can make it easier for visitors to call or request a callback.
 - [Missed-lead calculator](https://ericmurrayy.github.io/ai-website-receptionist/calculator.html): free revenue-at-stake estimator
 
 ## Policies
