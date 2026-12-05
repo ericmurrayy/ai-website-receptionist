@@ -16,7 +16,7 @@ Key facts:
 - [How it works and pricing](https://ericmurrayy.github.io/ai-website-receptionist/product.html)
 - [Scripted preview](https://ericmurrayy.github.io/ai-website-receptionist/try.html): browser-only example for a fictional plumbing company; no callback request is submitted
 - [FAQ](https://ericmurrayy.github.io/ai-website-receptionist/faq.html)
-- [Get started](https://ericmurrayy.github.io/ai-website-receptionist/contact.html): intake form to discuss a setup plan
+- [Contact us about this service](https://ericmurrayy.github.io/ai-website-receptionist/contact.html): intake form to discuss a setup plan
 
 ## Industries
 - [An AI website receptionist for plumbers](https://ericmurrayy.github.io/ai-website-receptionist/for-plumbers.html)
