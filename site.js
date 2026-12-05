@@ -180,7 +180,7 @@
       $('o-close').textContent = close + '%';
       $('o-job').textContent = money(job);
       var leads = v * leave / 100, jobs = leads * close / 100, rev = jobs * job;
-      tween($('r-rev'), rev, money);
+      $('r-rev').textContent = money(rev);
       $('r-leads').textContent = leads.toFixed(1);
       $('r-jobs').textContent = jobs.toFixed(1);
       var be = 299 / (job * close / 100 || 1);
