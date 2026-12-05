@@ -1,6 +1,6 @@
 # Trade Reception (AI Website Receptionist)
 
-> An AI website receptionist for local trade businesses (plumbing, HVAC, electrical, roofing, garage door). It answers website visitors' questions from an owner-approved script and captures callback requests (name, phone, job type, urgency) that are emailed to the owner. $299/month or $2,990/year, month-to-month, no contract. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
+> An AI website receptionist for local trade businesses (plumbing, HVAC, electrical, roofing, garage door). The proposed setup plan describes owner-approved answers, callback fields and a proposed notification route for your website. $299/month or $2,990/year, month-to-month, no contract. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
 
 Key facts:
 - Clearly labeled as AI; never poses as a person.
@@ -14,7 +14,7 @@ Key facts:
 - [How it works and pricing](https://ericmurrayy.github.io/ai-website-receptionist/product.html)
 - [Live demo](https://ericmurrayy.github.io/ai-website-receptionist/try.html): working chat demo for a fictional plumbing company
 - [FAQ](https://ericmurrayy.github.io/ai-website-receptionist/faq.html)
-- [Get started](https://ericmurrayy.github.io/ai-website-receptionist/contact.html): intake form, reply within one business day
+- [Get started](https://ericmurrayy.github.io/ai-website-receptionist/contact.html): intake form to discuss a setup plan
 
 ## Industries
 - [An AI website receptionist for plumbers](https://ericmurrayy.github.io/ai-website-receptionist/for-plumbers.html)
