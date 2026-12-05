@@ -499,3 +499,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @media (max-width:760px){.hero .blob.b1{width:260px;height:260px;right:-120px;top:-120px}.hero .blob.b2{display:none}}
 @media(max-width:360px){body.recep .ind-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){body.recep #industries + #pricing .pricing{grid-template-columns:minmax(0,1fr)}body.recep #industries + #pricing .pricing > .price-card > .price{flex-wrap:wrap}body.recep #industries + #pricing .pricing > .price-card > a.btn{text-align:center;white-space:normal}}
+@media(max-width:360px){body.recep .split:has(> .mock-wrap > .report){grid-template-columns:minmax(0,1fr)}body.recep .report-head{flex-wrap:wrap;gap:4px 10px}body.recep .report .kpis{grid-template-columns:minmax(0,1fr)}body.recep .report .kpi{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-block:6px}body.recep .report .bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 0;column-gap:8px}}
+body.recep .mnav .panel{max-height:calc(100dvh - 68px);overflow-y:auto;scroll-padding-block:8px}
+#website-fit{scroll-margin-top:8rem}
