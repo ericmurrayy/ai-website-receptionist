@@ -1,13 +1,13 @@
 # Trade Reception (AI Website Receptionist)
 
-> An AI website receptionist for local trade businesses (plumbing, HVAC, electrical, roofing, garage door). The proposed setup plan describes owner-approved answers, callback fields and a proposed notification route for your website. $299/month or $2,990/year, month-to-month, no contract. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
+> An AI website receptionist for local trade businesses (plumbing, HVAC, electrical, roofing, garage door). The proposed setup plan describes owner-approved answers, callback fields and a proposed notification route for your website. $299/month or $2,990/year. Monthly service is month-to-month; annual cancellation requires 30 days written notice, with unused whole calendar months refunded pro rata. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
 
 Key facts:
 - Clearly labeled as AI; never poses as a person.
 - Answers only owner-approved facts: services, service area, hours, emergency policy, fixed prices the owner supplies.
 - Points emergencies to the business's own phone number; does not dispatch.
 - Not included: phone answering, SMS, calendar booking, live human agents, guaranteed lead volume.
-- No payment until the owner approves the setup plan; full refund if setup cannot start; cancel anytime.
+- No payment until the owner approves the setup plan; full refund if setup cannot start. Monthly service may be cancelled anytime; see the refund policy for annual terms.
 
 ## Main pages
 - [Home](https://ericmurrayy.github.io/ai-website-receptionist/): overview, live demo, pricing
