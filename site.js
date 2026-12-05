@@ -55,19 +55,19 @@
     var input = $('demo-text'), form = $('demo-form'), chips = $('demo-chips');
     var state = { mode: null, lead: {} };
     var KB = [
-      { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "I'm an AI assistant for Example Plumbing & Heating, not a person. I can answer questions about our services, area and hours, or pass your details to the owner for a callback." },
-      { k: ['emergency', 'burst', 'flood', 'flooding', 'gas', 'no heat', 'urgent', 'asap'], a: "If water is spreading, shut off your main water valve. If you smell gas, leave the house and call your gas company's emergency line from outside. For our emergency service, call (555) 010-0199 now. I can't dispatch anyone from this chat.", chips: ['Request a callback', 'What areas do you cover?'] },
-      { k: ['area', 'town', 'serve', 'cover', 'near', 'come to', 'lowell', 'chelmsford', 'zip', 'location', 'where'], a: "We cover Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. Not sure if you're in range? Leave your details and the owner will confirm.", chips: ['Request a callback', 'What are your hours?'] },
-      { k: ['hour', 'open', 'close', 'weekend', 'saturday', 'sunday', 'today', 'tonight'], a: "Office hours are Monday to Friday 7 AM to 6 PM and Saturday 8 AM to noon. Emergency service is available 24/7 at (555) 010-0199.", chips: ['Request a callback', 'Do you charge for estimates?'] },
+      { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
+      { k: ['emergency', 'burst', 'flood', 'flooding', 'gas', 'no heat', 'urgent', 'asap'], a: "This is a fictional demo and cannot provide emergency help or dispatch anyone. For an actual emergency, contact your local emergency services or a qualified professional.", chips: ['Request a callback', 'What areas do you cover?'] },
+      { k: ['area', 'town', 'serve', 'cover', 'near', 'come to', 'lowell', 'chelmsford', 'zip', 'location', 'where'], a: "The fictional example covers Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. This demo does not contact an owner.", chips: ['Request a callback', 'What are your hours?'] },
+      { k: ['hour', 'open', 'close', 'weekend', 'saturday', 'sunday', 'today', 'tonight'], a: "The fictional business lists office hours Monday to Friday 7 AM to 6 PM and Saturday 8 AM to noon. This demo cannot provide emergency service.", chips: ['Request a callback', 'Do you charge for estimates?'] },
       { k: ['price', 'cost', 'charge', 'how much', 'estimate', 'quote', 'fee', 'expensive'], a: "There's an $89 diagnostic fee, which is waived if you go ahead with the repair. Free estimates on water heater and boiler replacements. Exact repair prices depend on the job, so the owner quotes those in person.", chips: ['Request a callback', 'Do you fix water heaters?'] },
-      { k: ['water heater', 'hot water', 'tank', 'tankless'], a: "Yes, we repair and replace tank and tankless water heaters (gas and electric). Want the owner to call you about it?", chips: ['Request a callback', 'Do you charge for estimates?'] },
-      { k: ['drain', 'clog', 'toilet', 'sewer', 'backup', 'sink'], a: "Yes, we clear clogged drains, toilets and main sewer lines, and we do camera inspections. Should I pass your details on for a callback?", chips: ['Request a callback', 'Is this an emergency?'] },
-      { k: ['furnace', 'boiler', 'heat', 'heating', 'radiator'], a: "Yes, we service and replace gas boilers and furnaces. Most installs include a free in-home estimate. Want a callback?", chips: ['Request a callback', 'What are your hours?'] },
-      { k: ['leak', 'drip', 'pipe', 'faucet'], a: "We fix leaks, burst pipes, faucets and fixtures. If water is actively spreading, shut off the main valve and call (555) 010-0199. Otherwise I can set up a callback.", chips: ['Request a callback', 'What areas do you cover?'] },
-      { k: ['ac', 'air condition', 'cooling', 'heat pump', 'mini split', 'roof', 'electric', 'solar'], a: "That's not a service Example Plumbing & Heating offers. The owner may be able to recommend someone. Want me to pass your question on?", chips: ['Request a callback', 'What do you fix?'] },
+      { k: ['water heater', 'hot water', 'tank', 'tankless'], a: "The fictional example repairs and replaces tank and tankless water heaters. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'Do you charge for estimates?'] },
+      { k: ['drain', 'clog', 'toilet', 'sewer', 'backup', 'sink'], a: "The fictional example clears clogged drains and sewer lines and provides camera inspections. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'Is this an emergency?'] },
+      { k: ['furnace', 'boiler', 'heat', 'heating', 'radiator'], a: "The fictional example services and replaces gas boilers and furnaces. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'What are your hours?'] },
+      { k: ['leak', 'drip', 'pipe', 'faucet'], a: "This fictional business example covers leaks, burst pipes, faucets and fixtures. This demo cannot dispatch help or request a callback.", chips: ['Request a callback', 'What areas do you cover?'] },
+      { k: ['ac', 'air condition', 'cooling', 'heat pump', 'mini split', 'roof', 'electric', 'solar'], a: "That service is outside the fictional example. The demo cannot pass your question to an owner.", chips: ['Request a callback', 'What do you fix?'] },
       { k: ['service', 'what do you', 'what do you fix', 'offer', 'do you do'], a: "We handle plumbing repairs, leaks, drains and sewer lines, water heaters, and gas boilers and furnaces. What do you need help with?", chips: ['Water heater', 'Clogged drain', 'Request a callback'] },
       { k: ['book', 'appointment', 'schedule', 'call me', 'callback', 'call back', 'contact', 'request'], lead: true },
-      { k: ['hi', 'hello', 'hey', 'good morning', 'good evening'], a: "Hi! Ask me about services, service area, hours or pricing, or I can take your details for a callback." },
+      { k: ['hi', 'hello', 'hey', 'good morning', 'good evening'], a: "This is a browser-only demo. Ask about the fictional services or preview a callback request; nothing will be sent." },
       { k: ['thank', 'thanks', 'great', 'perfect'], a: "You're welcome! Anything else I can help with?" }
     ];
     var STEPS = [
@@ -98,14 +98,14 @@
     }
     function finishLead() {
       var L = state.lead; state.mode = null;
-      botSay("Got it, " + L.name + ". I've sent your details to the owner, who will call you back. For anything urgent before then, call (555) 010-0199.", ['Start over'], function () {
+      botSay("Thanks, " + L.name + ". This demo did not send your details or request a callback. The preview below shows an example of a callback request.", ['Start over'], function () {
         var now = new Date();
         var card = document.createElement('div'); card.className = 'lead-mail';
-        card.innerHTML = '<div class="mh"><span>To: owner inbox</span><span>' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '</span></div>' +
+        card.innerHTML = '<div class="mh"><span>Example owner inbox preview</span><span>' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '</span></div>' +
           '<b>New callback request</b><dl>' +
           '<dt>Name</dt><dd>' + esc(L.name) + '</dd><dt>Phone</dt><dd>' + esc(L.phone) + '</dd><dt>Job</dt><dd>' + esc(L.job) + '</dd><dt>Urgency</dt><dd>' + esc(L.urgency) + '</dd><dt>Town</dt><dd>' + esc(L.town) + '</dd></dl>';
         log.appendChild(document.createElement('div')).className = 'sys';
-        log.lastChild.textContent = 'This is what the owner receives:';
+        log.lastChild.textContent = 'Example only — nothing was sent:';
         log.appendChild(card); log.scrollTop = log.scrollHeight;
       });
     }
@@ -129,7 +129,7 @@
           }
         }
       }
-      botSay("I don't have an approved answer for that, so I won't guess. I can pass your question to the owner with a callback request.", ['Request a callback', 'What do you fix?']);
+      botSay("I don't have an approved answer for that, so I won't guess. You can preview a callback request; this demo does not send it.", ['Request a callback', 'What do you fix?']);
     }
     function send(text) {
       text = (text || '').trim(); if (!text) return;
@@ -139,7 +139,7 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
     function greet() {
       var s = document.createElement('div'); s.className = 'sys'; s.textContent = 'Live demo · fictional business'; log.appendChild(s);
-      botSay("Hi! I'm the AI assistant for Example Plumbing & Heating. I can answer questions about our services, area, hours and pricing, or take your details for a callback.", ['Do you cover Lowell?', 'Is this an emergency?', 'How much is a visit?', 'Request a callback']);
+      botSay("Hi! This is a scripted browser-only demo for a fictional plumbing business. Ask about its example services or preview a callback request; nothing will be sent.", ['Do you cover Lowell?', 'Is this an emergency?', 'How much is a visit?', 'Request a callback']);
     }
     var started = false;
     function start() { if (!started) { started = true; greet(); } }
