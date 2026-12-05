@@ -501,3 +501,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 body.recep .mnav .panel{max-height:calc(100dvh - 68px);overflow-y:auto;scroll-padding-block:8px}
 #website-fit{scroll-margin-top:8rem}
 #trade-chat-setup{scroll-margin-top:8rem}
+
+@media (max-width:360px){
+  .pricing.pricing-standalone-plans{grid-template-columns:minmax(0,1fr)}
+  .pricing-standalone-plans .price{flex-wrap:wrap}
+  .pricing-standalone-plans .price-card > a.btn{padding-inline:12px;text-align:center;white-space:normal}
+  .pricing-standalone-plans .price-card > a.btn svg{flex:none}
+}
