@@ -20,7 +20,7 @@
   }
 
   /* Sticky mobile CTA appears after the hero */
-  var sticky = document.querySelector('.sticky-cta'), hero = document.querySelector('.hero, .page-hero');
+  var sticky = document.querySelector('.sticky-cta'), hero = document.querySelector('.hero, .page-hero') || document.querySelector('main > section.try#try');
   if (sticky && hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       es.forEach(function (e) { sticky.classList.toggle('show', !e.isIntersecting); });
