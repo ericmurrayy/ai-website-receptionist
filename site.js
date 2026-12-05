@@ -165,7 +165,7 @@
       $('r-leads').textContent = leads.toFixed(1);
       $('r-jobs').textContent = jobs.toFixed(1);
       var be = 299 / (job * close / 100 || 1);
-      $('r-be').textContent = be < 1 ? 'less than 1 extra callback request' : Math.ceil(be) + ' extra callback request' + (Math.ceil(be) === 1 ? '' : 's');
+      $('r-be').textContent = Math.ceil(be) + ' extra callback request' + (Math.ceil(be) === 1 ? '' : 's');
     }
     ids.forEach(function (id) { $(id).addEventListener('input', run); }); run();
   }
