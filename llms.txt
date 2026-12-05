@@ -9,6 +9,8 @@ Key facts:
 - Not included: phone answering, SMS, calendar booking, live human agents, guaranteed lead volume.
 - No payment until the owner approves the setup plan; full refund if setup cannot start. Monthly service may be cancelled anytime; see the refund policy for annual terms.
 
+- [Pricing and comparison](https://ericmurrayy.github.io/ai-website-receptionist/pricing.html): plans, what is included, and how this service compares with other options
+
 ## Main pages
 - [Home](https://ericmurrayy.github.io/ai-website-receptionist/): overview, scripted preview, pricing
 - [How it works and pricing](https://ericmurrayy.github.io/ai-website-receptionist/product.html)
