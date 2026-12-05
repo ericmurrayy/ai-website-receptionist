@@ -7,7 +7,7 @@ Key facts:
 - Answers only owner-approved facts: services, service area, hours, emergency policy, fixed prices the owner supplies.
 - For immediate danger, plan guidance directing visitors to appropriate emergency services; provide a verified business contact separately for urgent service. Chat is not emergency dispatch.
 - Not included: phone answering, SMS, calendar booking, live human agents, guaranteed lead volume.
-- No payment until the owner approves the setup plan; full refund if setup cannot start. Monthly service may be cancelled anytime; see the refund policy for annual terms.
+- No payment until the owner approves the setup plan; monthly service may be cancelled anytime; see the refund policy for no-start and annual terms.
 
 - [Pricing and comparison](https://ericmurrayy.github.io/ai-website-receptionist/pricing.html): plans, what is included, and how this service compares with other options
 
@@ -35,7 +35,7 @@ Key facts:
 - [AI website chat for contractors: what it should and shouldn't do](https://ericmurrayy.github.io/ai-website-receptionist/guide-ai-chat-for-contractors.html): A practical, honest checklist for using AI on a trade business website.
 - [How fast should contractors respond to website leads?](https://ericmurrayy.github.io/ai-website-receptionist/guide-respond-to-website-leads-fast.html): A practical way to plan and follow up on website inquiries.
 - [Trade website conversion checklist: 15 fixes for more callbacks](https://ericmurrayy.github.io/ai-website-receptionist/guide-trade-website-conversion-checklist.html): Practical website changes that can make it easier for visitors to call or request a callback.
-- [Missed-lead calculator](https://ericmurrayy.github.io/ai-website-receptionist/calculator.html): free revenue-at-stake estimator
+- [Missed-lead calculator](https://ericmurrayy.github.io/ai-website-receptionist/calculator.html): free gross job-revenue illustration (not profit or break-even)
 
 ## Policies
 - [Terms](https://ericmurrayy.github.io/ai-website-receptionist/terms.html)
