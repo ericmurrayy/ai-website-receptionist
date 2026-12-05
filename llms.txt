@@ -22,11 +22,17 @@ Key facts:
 - [An AI website receptionist for electricians](https://ericmurrayy.github.io/ai-website-receptionist/for-electricians.html)
 - [An AI website receptionist for roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers.html)
 - [An AI website receptionist for garage door companies](https://ericmurrayy.github.io/ai-website-receptionist/for-garage-door.html)
+- [An AI website receptionist for landscapers](https://ericmurrayy.github.io/ai-website-receptionist/for-landscapers.html)
+- [An AI website receptionist for painting contractors](https://ericmurrayy.github.io/ai-website-receptionist/for-painters.html)
+- [An AI website receptionist for pest control companies](https://ericmurrayy.github.io/ai-website-receptionist/for-pest-control.html)
+- [An AI website receptionist for house cleaning companies](https://ericmurrayy.github.io/ai-website-receptionist/for-house-cleaning.html)
 
 ## Guides and tools
 - [12 questions your trade website should answer after hours](https://ericmurrayy.github.io/ai-website-receptionist/guide-after-hours-website-questions.html): The questions homeowners ask before they call, and how to answer each one clearly.
 - [Contact form vs. website chat for contractors](https://ericmurrayy.github.io/ai-website-receptionist/guide-contact-form-vs-chat.html): What each one does well, where each falls short, and how to choose.
 - [AI website chat for contractors: what it should and shouldn't do](https://ericmurrayy.github.io/ai-website-receptionist/guide-ai-chat-for-contractors.html): A practical, honest checklist for using AI on a trade business website.
+- [How fast should contractors respond to website leads?](https://ericmurrayy.github.io/ai-website-receptionist/guide-respond-to-website-leads-fast.html): Why the first hour matters, and a simple system for calling back every request quickly.
+- [Trade website conversion checklist: 15 fixes for more callbacks](https://ericmurrayy.github.io/ai-website-receptionist/guide-trade-website-conversion-checklist.html): Small, free changes that turn more of your existing visitors into calls and callback requests.
 - [Missed-lead calculator](https://ericmurrayy.github.io/ai-website-receptionist/calculator.html): free revenue-at-stake estimator
 
 ## Policies
