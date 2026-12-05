@@ -502,3 +502,4 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @media(max-width:360px){body.recep .split:has(> .mock-wrap > .report){grid-template-columns:minmax(0,1fr)}body.recep .report-head{flex-wrap:wrap;gap:4px 10px}body.recep .report .kpis{grid-template-columns:minmax(0,1fr)}body.recep .report .kpi{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-block:6px}body.recep .report .bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 0;column-gap:8px}}
 body.recep .mnav .panel{max-height:calc(100dvh - 68px);overflow-y:auto;scroll-padding-block:8px}
 #website-fit{scroll-margin-top:8rem}
+#trade-chat-setup{scroll-margin-top:8rem}
