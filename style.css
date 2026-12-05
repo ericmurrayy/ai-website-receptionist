@@ -292,6 +292,11 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
   .cta-band{padding:48px 22px;border-radius:22px}
   .price-card,.side-card,.form-card{padding:26px 22px}
   .compare th,.compare td{padding:12px 12px;font-size:.88rem}
+  @media (max-width:360px){
+    body.recep .split > table.compare{table-layout:fixed;min-width:0}
+    body.recep .split > table.compare :is(th,td){padding-inline:6px}
+    body.recep .split > table.compare thead th:first-child{width:40%}
+  }
   .foot-grid{grid-template-columns:1fr}
   .site-fake{min-height:600px;padding:16px}
   .chat{right:10px;bottom:10px;width:calc(100% - 20px)}
