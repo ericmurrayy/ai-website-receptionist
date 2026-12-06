@@ -32,6 +32,7 @@ Key facts:
 - [An AI website receptionist for house cleaning companies](https://ericmurrayy.github.io/ai-website-receptionist/for-house-cleaning.html)
 
 ## Guides and tools
+- [What a trade website chat should never promise](https://ericmurrayy.github.io/ai-website-receptionist/guide-what-website-chat-should-not-promise.html): Six promises a website chat or contact form should not make for a trade business, and what to say instead.
 - [12 questions your trade website should answer after hours](https://ericmurrayy.github.io/ai-website-receptionist/guide-after-hours-website-questions.html): The questions homeowners ask before they call, and how to answer each one clearly. Includes a free [printable owner facts worksheet (PDF)](https://ericmurrayy.github.io/ai-website-receptionist/owner-facts-worksheet.pdf) for services, area, hours and contact routes.
 - [Contact form vs. website chat for contractors](https://ericmurrayy.github.io/ai-website-receptionist/guide-contact-form-vs-chat.html): What each one does well, where each falls short, and how to choose.
 - [AI website chat for contractors: what it should and shouldn't do](https://ericmurrayy.github.io/ai-website-receptionist/guide-ai-chat-for-contractors.html): A practical, honest checklist for using AI on a trade business website.
