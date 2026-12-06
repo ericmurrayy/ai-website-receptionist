@@ -508,3 +508,10 @@ body.recep .mnav .panel{max-height:calc(100dvh - 68px);overflow-y:auto;scroll-pa
   .pricing-standalone-plans .price-card > a.btn{padding-inline:12px;text-align:center;white-space:normal}
   .pricing-standalone-plans .price-card > a.btn svg{flex:none}
 }
+
+
+/* Keep keyboard-focused Pricing footer links below the sticky header. */
+@media(max-width:760px){html:has(.pricing-standalone-plans):has(.site-footer a:focus-visible){scroll-padding-top:5rem}}
+
+/* Keep keyboard-focused Home footer links below the sticky header. */
+@media(max-width:760px){html:has(.marquee):has(.site-footer a:focus-visible){scroll-padding-top:5rem}}
