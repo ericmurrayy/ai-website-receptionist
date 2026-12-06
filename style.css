@@ -509,10 +509,14 @@ body.recep .mnav .panel{max-height:calc(100dvh - 68px);overflow-y:auto;scroll-pa
 #trade-chat-setup{scroll-margin-top:8rem}
 
 @media (max-width:360px){
-  .pricing.pricing-standalone-plans{grid-template-columns:minmax(0,1fr)}
-  .pricing-standalone-plans .price{flex-wrap:wrap}
-  .pricing-standalone-plans .price-card > a.btn{padding-inline:12px;text-align:center;white-space:normal}
-  .pricing-standalone-plans .price-card > a.btn svg{flex:none}
+  .pricing.pricing-standalone-plans,
+  .pricing.pricing-product-plans{grid-template-columns:minmax(0,1fr)}
+  .pricing-standalone-plans .price,
+  .pricing-product-plans .price{flex-wrap:wrap}
+  .pricing-standalone-plans .price-card > a.btn,
+  .pricing-product-plans .price-card > a.btn{padding-inline:12px;text-align:center;white-space:normal}
+  .pricing-standalone-plans .price-card > a.btn svg,
+  .pricing-product-plans .price-card > a.btn svg{flex:none}
 }
 
 
