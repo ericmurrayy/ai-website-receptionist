@@ -22,6 +22,8 @@ Key facts:
 
 ## Industries
 - [An AI website receptionist for plumbers](https://ericmurrayy.github.io/ai-website-receptionist/for-plumbers.html)
+- [An AI website receptionist for locksmith companies](https://ericmurrayy.github.io/ai-website-receptionist/for-locksmiths.html)
+- [An AI website receptionist for tree service companies](https://ericmurrayy.github.io/ai-website-receptionist/for-tree-service.html)
 - [An AI website receptionist for HVAC companies](https://ericmurrayy.github.io/ai-website-receptionist/for-hvac.html)
 - [An AI website receptionist for electricians](https://ericmurrayy.github.io/ai-website-receptionist/for-electricians.html)
 - [An AI website receptionist for roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers.html)
