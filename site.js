@@ -161,6 +161,14 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { start(); o.disconnect(); } }, { threshold: 0.3 }).observe(log);
     } else start();
+
+    /* Show the demo only after its handlers are wired. */
+    var interactive = $('demo-interactive'), unavailable = $('demo-unavailable');
+    if (interactive && unavailable) {
+      interactive.removeAttribute('inert');
+      interactive.hidden = false;
+      unavailable.hidden = true;
+    }
   }
 
   /* ===== Missed-lead calculator ===== */

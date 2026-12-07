@@ -20,6 +20,12 @@
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="style.css?v=3">
+<style>
+/* The shared calculator writes r-be last, after binding inputs and calculating the first result. */
+#calc:has(#r-be:not(:empty)){display:grid!important}
+#calculator:has(#calc #r-be:not(:empty)) .calc-instructions{display:block!important}
+#calculator:has(#calc #r-be:not(:empty)) .calc-unavailable{display:none}
+</style>
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Missed-lead calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "url": "https://ericmurrayy.github.io/ai-website-receptionist/calculator.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@id": "https://ericmurrayy.github.io/ai-website-receptionist/#org"}}</script>
@@ -36,8 +42,9 @@
 <section class="page-hero"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Missed-lead calculator</span></nav><p class="eyebrow">Free tool</p><h1>Missed-lead calculator for trade businesses</h1>
 <p class="intro">Explore a hypothetical gross job-revenue scenario using your estimates. This is not a measure of revenue lost or recovered. Your calculator entries stay in this browser.</p></div></section>
 <section class="section" id="calculator"><div class="shell">
-<div class="section-head"><p class="eyebrow">Free tool</p><h2>What could after-hours questions be worth to you?</h2><p class="lede">The sliders start with example values. Use your own estimates where you can. If a figure is unknown or outside the slider range, you can still explore the calculator, but treat the result as a hypothetical example rather than an estimate for your business.</p></div>
-<div class="tool" id="calc">
+<div class="section-head"><p class="eyebrow">Free tool</p><h2>What could after-hours questions be worth to you?</h2><p class="lede calc-instructions" style="display:none">The sliders start with example values. Use your own estimates where you can. If a figure is unknown or outside the slider range, you can still explore the calculator, but treat the result as a hypothetical example rather than an estimate for your business.</p></div>
+<div class="center calc-unavailable"><p class="lede"><strong>Calculator unavailable.</strong> No estimate was calculated. You can still <a href="guide-check-website-contact-form.html">check whether your website contact form reaches your inbox</a>.</p></div>
+<div class="tool" id="calc" style="display:none">
 <div class="tool-in">
 <div class="range"><div class="range-top"><label for="c-visits">Website visitors per month</label><output id="o-visits"></output></div><input type="range" id="c-visits" min="100" max="5000" step="50" value="800" aria-describedby="hint-visits"><small id="hint-visits">Check Google Analytics or your website builder&rsquo;s stats.</small></div>
 <div class="range"><div class="range-top"><label for="c-leave">Visitors with a question who leave without asking</label><output id="o-leave"></output></div><input type="range" id="c-leave" min="1" max="15" step="0.5" value="4" aria-describedby="hint-leave"><small id="hint-leave">This share is an assumption for a rough scenario, not a measured count of visitors with unanswered questions or missed leads.</small></div>
@@ -46,10 +53,10 @@
 </div>
 <div class="tool-out" aria-live="polite">
 <h3>Estimated gross job revenue in this scenario</h3>
-<div class="big" id="r-rev">$0</div>
-<p class="sub"><b id="r-leads">0</b> missed questions &rarr; <b id="r-jobs">0</b> possible jobs</p>
+<div class="big" id="r-rev"></div>
+<p class="sub"><b id="r-leads"></b> missed questions &rarr; <b id="r-jobs"></b> possible jobs</p>
 <hr>
-<p class="sub">Estimated extra callback requests to generate $299 in gross job revenue, using your inputs: <b id="r-be" style="color:#fff">&mdash;</b>. This count assumes new requests turn into jobs at the same rate as the people you actually speak with. If you reach fewer people, you may need more requests. The $299 is the monthly plan price shown for comparison, not profit or a break-even result.</p>
+<p class="sub">Estimated extra callback requests to generate $299 in gross job revenue, using your inputs: <b id="r-be" style="color:#fff"></b>. This count assumes new requests turn into jobs at the same rate as the people you actually speak with. If you reach fewer people, you may need more requests. The $299 is the monthly plan price shown for comparison, not profit or a break-even result.</p>
 <a class="btn light" href="contact.html?plan=monthly" style="align-self:flex-start;margin-top:10px">Ask about website chat ($299/mo) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></div>
 </div></section>
