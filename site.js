@@ -124,7 +124,7 @@
         var card = document.createElement('div'); card.className = 'lead-mail';
         card.innerHTML = '<div class="mh"><span>Example owner inbox preview</span><span>' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '</span></div>' +
           '<b>New callback request</b><dl>' +
-          '<dt>Name</dt><dd>' + esc(L.name) + '</dd><dt>Phone</dt><dd>' + esc(L.phone) + '</dd><dt>Job</dt><dd>' + esc(L.job) + '</dd><dt>Urgency</dt><dd>' + esc(L.urgency) + '</dd><dt>Town</dt><dd>' + esc(L.town) + '</dd></dl>';
+          '<dt>Name</dt><dd>' + esc(L.name) + '</dd><dt>Phone</dt><dd>' + esc(L.phone) + '</dd><dt>Job</dt><dd class="lead-job">' + esc(L.job) + '</dd><dt>Urgency</dt><dd>' + esc(L.urgency) + '</dd><dt>Town</dt><dd>' + esc(L.town) + '</dd></dl>';
         log.appendChild(document.createElement('div')).className = 'sys';
         log.lastChild.textContent = 'Example only — nothing was sent:';
         log.appendChild(card); log.scrollTop = log.scrollHeight;
@@ -180,7 +180,7 @@
           return;
         }
         state.callbackDetails.push(userBubble);
-        state.lead[key] = q.trim().slice(0, 80);
+        state.lead[key] = key === 'job' ? q.trim() : q.trim().slice(0, 80);
         if (state.step + 1 < STEPS.length) askStep(state.step + 1); else finishLead();
         return;
       }
@@ -241,7 +241,8 @@
     }
     function tenths(n) { return Math.floor(n / 10) + '.' + (n % 10); }
     function run() {
-      var v = +$('c-visits').value, leave = +$('c-leave').value, close = +$('c-close').value, job = +$('c-job').value;
+      var v = +$('c-visits').value, leave = +$('c-leave').value, close = $('c-close').valueAsNumber, job = +$('c-job').value;
+      if (!Number.isFinite(close)) return;
       $('o-visits').textContent = v.toLocaleString('en-US');
       $('o-leave').textContent = leave + '%';
       $('o-close').textContent = close + '%';
@@ -251,8 +252,14 @@
       $('r-rev').textContent = money(halfUp(jobsNumerator * job, 20000));
       $('r-leads').textContent = tenths(halfUp(leadsNumerator, 20));
       $('r-jobs').textContent = tenths(halfUp(jobsNumerator, 2000));
-      var be = 299 / (job * close / 100 || 1);
-      $('r-be').textContent = Math.ceil(be) + ' extra callback request' + (Math.ceil(be) === 1 ? '' : 's');
+      var assumption = $('r-be-assumption');
+      if (assumption) assumption.hidden = close === 0;
+      if (close === 0) {
+        $('r-be').textContent = 'no finite count at a 0% close rate';
+      } else {
+        var requests = Math.ceil(299 / (job * close / 100));
+        $('r-be').textContent = requests + ' extra callback request' + (requests === 1 ? '' : 's');
+      }
     }
     ids.forEach(function (id) { $(id).addEventListener('input', run); }); run();
   }

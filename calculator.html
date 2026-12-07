@@ -48,7 +48,7 @@
 <div class="tool-in">
 <div class="range"><div class="range-top"><label for="c-visits">Website visitors per month</label><output id="o-visits"></output></div><input type="range" id="c-visits" min="100" max="5000" step="50" value="800" aria-describedby="hint-visits"><small id="hint-visits">Check Google Analytics or your website builder&rsquo;s stats.</small></div>
 <div class="range"><div class="range-top"><label for="c-leave">Visitors with a question who leave without asking</label><output id="o-leave"></output></div><input type="range" id="c-leave" min="1" max="15" step="0.5" value="4" aria-describedby="hint-leave"><small id="hint-leave">This share is an assumption for a rough scenario, not a measured count of visitors with unanswered questions or missed leads.</small></div>
-<div class="range"><div class="range-top"><label for="c-close">Callbacks you turn into jobs</label><output id="o-close"></output></div><input type="range" id="c-close" min="5" max="80" step="1" value="35" aria-describedby="hint-close"><small id="hint-close">Of the people you actually talk to.</small></div>
+<div class="range"><div class="range-top"><label for="c-close">Callbacks you turn into jobs</label><output id="o-close"></output></div><input type="range" id="c-close" min="0" max="80" step="1" value="35" aria-describedby="hint-close"><small id="hint-close">Of the people you actually talk to.</small></div>
 <div class="range"><div class="range-top"><label for="c-job">Average job value</label><output id="o-job"></output></div><input type="range" id="c-job" min="100" max="15000" step="50" value="650" aria-describedby="hint-job"><small id="hint-job">Use gross invoices from comparable completed jobs—not a high quote or an unrelated service mix. If you lack comparable records, treat the output as hypothetical.</small></div>
 </div>
 <div class="tool-out" aria-live="polite">
@@ -56,7 +56,7 @@
 <div class="big" id="r-rev"></div>
 <p class="sub"><b id="r-leads"></b> missed questions &rarr; <b id="r-jobs"></b> possible jobs</p>
 <hr>
-<p class="sub">Estimated extra callback requests to generate $299 in gross job revenue, using your inputs: <b id="r-be" style="color:#fff"></b>. This count assumes new requests turn into jobs at the same rate as the people you actually speak with. If you reach fewer people, you may need more requests. The $299 is the monthly plan price shown for comparison, not profit or a break-even result.</p>
+<p class="sub">Estimated extra callback requests to generate $299 in gross job revenue, using your inputs: <b id="r-be" style="color:#fff"></b>.<span id="r-be-assumption"> This count assumes new requests turn into jobs at the same rate as the people you actually speak with. If you reach fewer people, you may need more requests.</span> The $299 is the monthly plan price shown for comparison, not profit or a break-even result.</p>
 <a class="btn light" href="contact.html?plan=monthly" style="align-self:flex-start;margin-top:10px">Ask about website chat ($299/mo) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></div>
 </div></section>
