@@ -46,6 +46,10 @@
     var input = $('demo-text'), form = $('demo-form'), chips = $('demo-chips');
     var state = { mode: null, lead: {} };
     var pending = false, replyTimer = null, conversation = 0;
+    var resetFocus = false;
+    document.addEventListener('focusin', function (e) {
+      if (e.target !== document.body) resetFocus = false;
+    }, true);
     var sendButton = form.querySelector('button[type="submit"]'), placeholder = input.placeholder;
     function setPending(value) {
       pending = value; input.disabled = value; sendButton.disabled = value;
@@ -76,6 +80,8 @@
       ['urgency', 'How urgent is it?', ['Emergency', 'Within a day or two', 'This week', 'Just getting a quote']],
       ['town', 'Last one: which town are you in?']
     ];
+    var cancelCallback = 'Cancel callback';
+    var suggestions = ['Do you cover Lowell?', 'Is this an emergency?', 'How much is a visit?', 'Request a callback'];
     function bubble(html, who) {
       var d = document.createElement('div'); d.className = 'msg ' + (who || 'bot'); d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
     }
@@ -86,7 +92,7 @@
         b.addEventListener('click', function () { send(c, urgencyChoices && c === 'Emergency'); }); chips.appendChild(b);
       });
     }
-    function botSay(text, list, cb, urgencyChoices) {
+    function botSay(text, list, cb, urgencyChoices, returnInView) {
       var turn = conversation, restoreFocus = form.contains(document.activeElement) || chips.contains(document.activeElement);
       setPending(true);
       var t = bubble('Demo is replying…', 'bot typing');
@@ -95,12 +101,16 @@
         if (turn !== conversation) return;
         replyTimer = null; t.remove(); bubble(esc(text).replace(/\n/g, '<br>')); setChips(list, urgencyChoices); if (cb) cb();
         setPending(false);
-        if (restoreFocus && document.activeElement === document.body) input.focus({ preventScroll: true });
+        if (returnInView) {
+          var returnToComposer = resetFocus;
+          resetFocus = false;
+          if (returnToComposer && document.activeElement === document.body && document.hasFocus()) input.focus();
+        } else if (restoreFocus && document.activeElement === document.body) input.focus({ preventScroll: true });
       }, reduce ? 50 : 650 + Math.min(900, text.length * 8));
     }
     function askStep(i) {
       state.step = i; var s = STEPS[i];
-      botSay(s[1].replace('{name}', state.lead.name || ''), s[2] || [], null, s[0] === 'urgency');
+      botSay(s[1].replace('{name}', state.lead.name || ''), (s[2] || []).concat(cancelCallback), null, s[0] === 'urgency');
     }
     function finishLead() {
       var L = state.lead; state.mode = null;
@@ -128,6 +138,8 @@
     function answer(q, emergencyChoice) {
       var t = q.toLowerCase();
       if (t === 'start over') {
+        // Capture intent before removing the focused chip or disabling the composer again.
+        resetFocus = form.contains(document.activeElement) || chips.contains(document.activeElement);
         conversation++; clearTimeout(replyTimer); replyTimer = null;
         setPending(false); log.innerHTML = ''; setChips([]);
         state = { mode: null, lead: {} }; greet(); return;
@@ -135,11 +147,24 @@
       // Only the scripted urgency button can record "Emergency" as a sample choice.
       var isUrgencyChoice = emergencyChoice && t === 'emergency' && state.mode === 'lead' && STEPS[state.step][0] === 'urgency';
       if (!isUrgencyChoice && explicitHazard(t)) { warn(); return; }
+      var command = t.replace(/[.!?]$/, '');
       if (state.mode === 'lead') {
+        if (command === 'cancel callback' || command === 'cancel' || command === 'stop') {
+          // The options can wrap and move the composer; use Start over's guarded focus return.
+          resetFocus = form.contains(document.activeElement) || chips.contains(document.activeElement);
+          state = { mode: null, lead: {} };
+          botSay('Callback preview canceled. Nothing was sent.', suggestions, null, false, true);
+          return;
+        }
         var key = STEPS[state.step][0];
-        if (key === 'phone' && (t.replace(/\D/g, '').length < 7)) { botSay("That doesn't look like a full phone number. Could you double-check it? (In this demo, any made-up number works.)"); return; }
+        if (key === 'phone' && (t.replace(/\D/g, '').length < 7)) { botSay("That doesn't look like a full phone number. Could you double-check it? (In this demo, any made-up number works.)", [cancelCallback]); return; }
         state.lead[key] = q.trim().slice(0, 80);
         if (state.step + 1 < STEPS.length) askStep(state.step + 1); else finishLead();
+        return;
+      }
+      // A cancellation request must not reach the generic callback keyword match.
+      if (command === 'cancel callback') {
+        botSay('No callback preview is in progress.', suggestions);
         return;
       }
       for (var i = 0; i < KB.length; i++) {
@@ -165,9 +190,8 @@
     function greet(immediate) {
       var s = document.createElement('div'); s.className = 'sys'; s.textContent = 'Scripted preview · fictional business'; log.appendChild(s);
       var text = "Hi! This is a scripted browser-only demo for a fictional plumbing business. Ask about its example services or preview a callback request; nothing will be sent.";
-      var suggestions = ['Do you cover Lowell?', 'Is this an emergency?', 'How much is a visit?', 'Request a callback'];
       if (immediate) { bubble(esc(text)); setChips(suggestions); }
-      else botSay(text, suggestions);
+      else botSay(text, suggestions, null, false, true);
     }
     var started = false;
     function start() { if (!started) { started = true; greet(true); } }
