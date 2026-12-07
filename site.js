@@ -52,9 +52,10 @@
       input.placeholder = value ? 'Demo is replying… Please wait.' : placeholder;
       log.setAttribute('aria-busy', value ? 'true' : 'false');
     }
+    var emergency = { k: ['emergency', 'burst', 'flood', 'flooding', 'no heat', 'urgent', 'asap'], a: "This is a fictional demo and cannot provide emergency help or dispatch anyone. For an actual emergency, contact your local emergency services or a qualified professional." };
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
-      { k: ['emergency', 'burst', 'flood', 'flooding', 'gas', 'no heat', 'urgent', 'asap'], a: "This is a fictional demo and cannot provide emergency help or dispatch anyone. For an actual emergency, contact your local emergency services or a qualified professional.", chips: ['Request a callback', 'What areas do you cover?'] },
+      emergency,
       { k: ['area', 'town', 'serve', 'cover', 'near', 'come to', 'lowell', 'chelmsford', 'zip', 'location', 'where'], a: "The fictional example covers Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. This demo does not contact an owner.", chips: ['Request a callback', 'What are your hours?'] },
       { k: ['hour', 'open', 'close', 'weekend', 'saturday', 'sunday', 'today', 'tonight'], a: "The fictional business lists office hours Monday to Friday 7 AM to 6 PM and Saturday 8 AM to noon. This demo cannot provide emergency service.", chips: ['Request a callback', 'Do you charge for estimates?'] },
       { k: ['price', 'cost', 'charge', 'how much', 'estimate', 'quote', 'fee', 'expensive'], a: "There's an $89 diagnostic fee, which is waived if you go ahead with the repair. Free estimates on water heater and boiler replacements. Exact repair prices depend on the job, so the owner quotes those in person.", chips: ['Request a callback', 'Do you fix water heaters?'] },
@@ -78,28 +79,28 @@
     function bubble(html, who) {
       var d = document.createElement('div'); d.className = 'msg ' + (who || 'bot'); d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
     }
-    function setChips(list) {
+    function setChips(list, urgencyChoices) {
       chips.innerHTML = '';
       (list || []).forEach(function (c) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c;
-        b.addEventListener('click', function () { send(c); }); chips.appendChild(b);
+        b.addEventListener('click', function () { send(c, urgencyChoices && c === 'Emergency'); }); chips.appendChild(b);
       });
     }
-    function botSay(text, list, cb) {
+    function botSay(text, list, cb, urgencyChoices) {
       var turn = conversation, restoreFocus = form.contains(document.activeElement) || chips.contains(document.activeElement);
       setPending(true);
       var t = bubble('Demo is replying…', 'bot typing');
       setChips(['Start over']);
       replyTimer = setTimeout(function () {
         if (turn !== conversation) return;
-        replyTimer = null; t.remove(); bubble(esc(text).replace(/\n/g, '<br>')); setChips(list); if (cb) cb();
+        replyTimer = null; t.remove(); bubble(esc(text).replace(/\n/g, '<br>')); setChips(list, urgencyChoices); if (cb) cb();
         setPending(false);
         if (restoreFocus && document.activeElement === document.body) input.focus({ preventScroll: true });
       }, reduce ? 50 : 650 + Math.min(900, text.length * 8));
     }
     function askStep(i) {
       state.step = i; var s = STEPS[i];
-      botSay(s[1].replace('{name}', state.lead.name || ''), s[2] || []);
+      botSay(s[1].replace('{name}', state.lead.name || ''), s[2] || [], null, s[0] === 'urgency');
     }
     function finishLead() {
       var L = state.lead; state.mode = null;
@@ -114,13 +115,26 @@
         log.appendChild(card); log.scrollTop = log.scrollHeight;
       });
     }
-    function answer(q) {
+    // Sample warnings only. A service word like "gas" is not a hazard report.
+    function explicitHazard(t) {
+      return /\b(?:(?:smell(?:s|ing)?|odou?r|scent)(?:\s+(?:of|like))?\s+(?:natural\s+)?gas|gas\s+(?:leak(?:s|ing)?|odou?r|smell)|leaking\s+(?:natural\s+)?gas)\b/.test(t) ||
+        /\b(?:burst\s+(?:water\s+)?pipes?|pipes?\s+(?:(?:has|have)\s+)?burst|(?:is|are|was|got)\s+flood(?:ed|ing)|no\s+heat(?![\s-]+pump\b))\b/.test(t) ||
+        /(?:^|[.!?]\s*)(?:emergency|flooding)(?:[.!?]|$)|\b(?:(?:an|actual|real)\s+emergency|emergency\s+help|urgent\s+help)\b/.test(t);
+    }
+    function warn() {
+      state = { mode: null, lead: {} };
+      botSay(emergency.a, ['Start over']);
+    }
+    function answer(q, emergencyChoice) {
       var t = q.toLowerCase();
       if (t === 'start over') {
         conversation++; clearTimeout(replyTimer); replyTimer = null;
         setPending(false); log.innerHTML = ''; setChips([]);
         state = { mode: null, lead: {} }; greet(); return;
       }
+      // Only the scripted urgency button can record "Emergency" as a sample choice.
+      var isUrgencyChoice = emergencyChoice && t === 'emergency' && state.mode === 'lead' && STEPS[state.step][0] === 'urgency';
+      if (!isUrgencyChoice && explicitHazard(t)) { warn(); return; }
       if (state.mode === 'lead') {
         var key = STEPS[state.step][0];
         if (key === 'phone' && (t.replace(/\D/g, '').length < 7)) { botSay("That doesn't look like a full phone number. Could you double-check it? (In this demo, any made-up number works.)"); return; }
@@ -133,6 +147,7 @@
           var kw = KB[i].k[j];
           var hit = kw.length <= 3 ? new RegExp('\\b' + kw + '\\b').test(t) : t.indexOf(kw) > -1;
           if (hit) {
+            if (KB[i] === emergency) { warn(); return; }
             if (KB[i].lead) { state.mode = 'lead'; state.lead = {}; askStep(0); return; }
             botSay(KB[i].a, KB[i].chips || ['Request a callback']); return;
           }
@@ -140,11 +155,11 @@
       }
       botSay("I don't have an approved answer for that, so I won't guess. You can preview a callback request; this demo does not send it.", ['Request a callback', 'What do you fix?']);
     }
-    function send(text) {
+    function send(text, emergencyChoice) {
       text = (text || '').trim(); if (!text) return;
       if (pending && text.toLowerCase() !== 'start over') return;
       if (!started) { started = true; }
-      bubble(esc(text), 'me'); input.value = ''; answer(text);
+      bubble(esc(text), 'me'); input.value = ''; answer(text, emergencyChoice);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
     function greet(immediate) {
