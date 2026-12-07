@@ -92,14 +92,17 @@
         b.addEventListener('click', function () { send(c, urgencyChoices && c === 'Emergency'); }); chips.appendChild(b);
       });
     }
-    function botSay(text, list, cb, urgencyChoices, returnInView) {
+    function botSay(text, list, cb, urgencyChoices, returnInView, callbackDetails) {
       var turn = conversation, restoreFocus = form.contains(document.activeElement) || chips.contains(document.activeElement);
       setPending(true);
       var t = bubble('Demo is replying…', 'bot typing');
       setChips(['Start over']);
       replyTimer = setTimeout(function () {
         if (turn !== conversation) return;
-        replyTimer = null; t.remove(); bubble(esc(text).replace(/\n/g, '<br>')); setChips(list, urgencyChoices); if (cb) cb();
+        replyTimer = null; t.remove();
+        var reply = bubble(esc(text).replace(/\n/g, '<br>'));
+        if (callbackDetails) callbackDetails.push(reply);
+        setChips(list, urgencyChoices); if (cb) cb();
         setPending(false);
         if (returnInView) {
           var returnToComposer = resetFocus;
@@ -110,10 +113,12 @@
     }
     function askStep(i) {
       state.step = i; var s = STEPS[i];
-      botSay(s[1].replace('{name}', state.lead.name || ''), (s[2] || []).concat(cancelCallback), null, s[0] === 'urgency');
+      // Only the phone prompt echoes a field (the name) before completion.
+      botSay(s[1].replace('{name}', state.lead.name || ''), (s[2] || []).concat(cancelCallback), null,
+        s[0] === 'urgency', false, s[0] === 'phone' ? state.callbackDetails : null);
     }
     function finishLead() {
-      var L = state.lead; state.mode = null;
+      var L = state.lead; state.mode = null; state.callbackDetails = null;
       botSay("Thanks, " + L.name + ". This demo did not send your details or request a callback. The preview below shows an example of a callback request.", ['Start over'], function () {
         var now = new Date();
         var card = document.createElement('div'); card.className = 'lead-mail';
@@ -135,7 +140,7 @@
       state = { mode: null, lead: {} };
       botSay(emergency.a, ['Start over']);
     }
-    function answer(q, emergencyChoice) {
+    function answer(q, emergencyChoice, userBubble) {
       var t = q.toLowerCase();
       if (t === 'start over') {
         // Capture intent before removing the focused chip or disabling the composer again.
@@ -152,10 +157,13 @@
         if (command === 'cancel callback' || command === 'cancel' || command === 'stop') {
           // The options can wrap and move the composer; use Start over's guarded focus return.
           resetFocus = form.contains(document.activeElement) || chips.contains(document.activeElement);
+          state.callbackDetails.forEach(function (node) { node.remove(); });
           state = { mode: null, lead: {} };
           botSay('Callback preview canceled. Nothing was sent.', suggestions, null, false, true);
           return;
         }
+        // Invalid attempts are still visitor-supplied fields; commands above are not.
+        state.callbackDetails.push(userBubble);
         var key = STEPS[state.step][0];
         if (key === 'phone' && (t.replace(/\D/g, '').length < 7)) { botSay("That doesn't look like a full phone number. Could you double-check it? (In this demo, any made-up number works.)", [cancelCallback]); return; }
         state.lead[key] = q.trim().slice(0, 80);
@@ -173,7 +181,7 @@
           var hit = kw.length <= 3 ? new RegExp('\\b' + kw + '\\b').test(t) : t.indexOf(kw) > -1;
           if (hit) {
             if (KB[i] === emergency) { warn(); return; }
-            if (KB[i].lead) { state.mode = 'lead'; state.lead = {}; askStep(0); return; }
+            if (KB[i].lead) { state = { mode: 'lead', lead: {}, callbackDetails: [] }; askStep(0); return; }
             botSay(KB[i].a, KB[i].chips || ['Request a callback']); return;
           }
         }
@@ -184,7 +192,7 @@
       text = (text || '').trim(); if (!text) return;
       if (pending && text.toLowerCase() !== 'start over') return;
       if (!started) { started = true; }
-      bubble(esc(text), 'me'); input.value = ''; answer(text, emergencyChoice);
+      var userBubble = bubble(esc(text), 'me'); input.value = ''; answer(text, emergencyChoice, userBubble);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
     function greet(immediate) {
