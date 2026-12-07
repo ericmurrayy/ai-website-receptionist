@@ -175,16 +175,21 @@
   var calc = $('calc');
   if (calc) {
     var ids = ['c-visits', 'c-leave', 'c-close', 'c-job'];
+    function halfUp(numerator, denominator) {
+      return Math.floor((numerator + denominator / 2) / denominator);
+    }
+    function tenths(n) { return Math.floor(n / 10) + '.' + (n % 10); }
     function run() {
       var v = +$('c-visits').value, leave = +$('c-leave').value, close = +$('c-close').value, job = +$('c-job').value;
       $('o-visits').textContent = v.toLocaleString('en-US');
       $('o-leave').textContent = leave + '%';
       $('o-close').textContent = close + '%';
       $('o-job').textContent = money(job);
-      var leads = v * leave / 100, jobs = leads * close / 100, rev = jobs * job;
-      $('r-rev').textContent = money(rev);
-      $('r-leads').textContent = leads.toFixed(1);
-      $('r-jobs').textContent = jobs.toFixed(1);
+      // Leave advances in half-points; carry exact numerators over 200 and 20,000.
+      var leadsNumerator = v * (leave * 2), jobsNumerator = leadsNumerator * close;
+      $('r-rev').textContent = money(halfUp(jobsNumerator * job, 20000));
+      $('r-leads').textContent = tenths(halfUp(leadsNumerator, 20));
+      $('r-jobs').textContent = tenths(halfUp(jobsNumerator, 2000));
       var be = 299 / (job * close / 100 || 1);
       $('r-be').textContent = Math.ceil(be) + ' extra callback request' + (Math.ceil(be) === 1 ? '' : 's');
     }
