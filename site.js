@@ -57,9 +57,12 @@
       log.setAttribute('aria-busy', value ? 'true' : 'false');
     }
     var emergency = { k: ['emergency', 'burst', 'flood', 'flooding', 'no heat', 'urgent', 'asap'], a: "This is a fictional demo and cannot provide emergency help or dispatch anyone. For an actual emergency, contact your local emergency services or a qualified professional." };
+    var outsideExample = { a: "That service is outside the fictional example. The demo cannot pass your question to an owner.", chips: ['Request a callback', 'What do you fix?'] };
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
       emergency,
+      // Heat pumps are out of scope, even when a routine question mentions heating or price.
+      { pattern: /\bheat(?:\s+|-)pumps?\b/, a: outsideExample.a, chips: outsideExample.chips },
       { k: ['area', 'town', 'serve', 'cover', 'near', 'come to', 'lowell', 'chelmsford', 'zip', 'location', 'where'], a: "The fictional example covers Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. This demo does not contact an owner.", chips: ['Request a callback', 'What are your hours?'] },
       { k: ['hour', 'open', 'close', 'weekend', 'saturday', 'sunday', 'today', 'tonight'], a: "The fictional business lists office hours Monday to Friday 7 AM to 6 PM and Saturday 8 AM to noon. This demo cannot provide emergency service.", chips: ['Request a callback', 'Do you charge for estimates?'] },
       { k: ['price', 'cost', 'charge', 'how much', 'estimate', 'quote', 'fee', 'expensive'], a: "There's an $89 diagnostic fee, which is waived if you go ahead with the repair. Free estimates on water heater and boiler replacements. Exact repair prices depend on the job, so the owner quotes those in person.", chips: ['Request a callback', 'Do you fix water heaters?'] },
@@ -67,7 +70,7 @@
       { k: ['drain', 'clog', 'toilet', 'sewer', 'backup', 'sink'], a: "The fictional example clears clogged drains and sewer lines and provides camera inspections. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'Is this an emergency?'] },
       { k: ['furnace', 'boiler', 'heat', 'heating', 'radiator'], a: "The fictional example services and replaces gas boilers and furnaces. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'What are your hours?'] },
       { k: ['leak', 'drip', 'pipe', 'faucet'], a: "This fictional business example covers leaks, burst pipes, faucets and fixtures. This demo cannot dispatch help or request a callback.", chips: ['Request a callback', 'What areas do you cover?'] },
-      { k: ['ac', 'air condition', 'cooling', 'heat pump', 'mini split', 'roof', 'electric', 'solar'], a: "That service is outside the fictional example. The demo cannot pass your question to an owner.", chips: ['Request a callback', 'What do you fix?'] },
+      { k: ['ac', 'air condition', 'cooling', 'mini split', 'roof', 'electric', 'solar'], a: outsideExample.a, chips: outsideExample.chips },
       { k: ['service', 'what do you', 'what do you fix', 'offer', 'do you do'], a: "We handle plumbing repairs, leaks, drains and sewer lines, water heaters, and gas boilers and furnaces. What do you need help with?", chips: ['Water heater', 'Clogged drain', 'Request a callback'] },
       { k: ['book', 'appointment', 'schedule', 'call me', 'callback', 'call back', 'contact', 'request'], lead: true },
       { k: ['hi', 'hello', 'hey', 'good morning', 'good evening'], a: "This is a browser-only demo. Ask about the fictional services or preview a callback request; nothing will be sent." },
@@ -190,15 +193,14 @@
         return;
       }
       for (var i = 0; i < KB.length; i++) {
-        for (var j = 0; j < KB[i].k.length; j++) {
-          var kw = KB[i].k[j];
-          var hit = kw.length <= 3 ? new RegExp('\\b' + kw + '\\b').test(t) : t.indexOf(kw) > -1;
-          if (hit) {
-            if (KB[i] === emergency) { warn(); return; }
-            if (KB[i].lead) { state = { mode: 'lead', lead: {}, callbackDetails: [] }; askStep(0); return; }
-            botSay(KB[i].a, KB[i].chips || ['Request a callback']); return;
-          }
-        }
+        var entry = KB[i];
+        var hit = entry.pattern ? entry.pattern.test(t) : entry.k.some(function (kw) {
+          return kw.length <= 3 ? new RegExp('\\b' + kw + '\\b').test(t) : t.indexOf(kw) > -1;
+        });
+        if (!hit) continue;
+        if (entry === emergency) { warn(); return; }
+        if (entry.lead) { state = { mode: 'lead', lead: {}, callbackDetails: [] }; askStep(0); return; }
+        botSay(entry.a, entry.chips || ['Request a callback']); return;
       }
       botSay("I don't have an approved answer for that, so I won't guess. You can preview a callback request; this demo does not send it.", ['Request a callback', 'What do you fix?']);
     }
