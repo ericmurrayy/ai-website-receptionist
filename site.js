@@ -151,9 +151,12 @@
       state = { mode: null, lead: {} };
       botSay(emergency.a, ['Start over']);
     }
+    function isResetCommand(text) {
+      return /^start over[.!?]?$/i.test(text);
+    }
     function answer(q, emergencyChoice) {
       var t = q.toLowerCase();
-      var startingOver = t === 'start over';
+      var startingOver = isResetCommand(q);
       var key = state.mode === 'lead' ? STEPS[state.step][0] : null;
       // Only the scripted urgency button can record "Emergency" as a sample choice.
       var isUrgencyChoice = emergencyChoice && t === 'emergency' && key === 'urgency';
@@ -206,7 +209,7 @@
     }
     function send(text, emergencyChoice) {
       text = (text || '').trim(); if (!text) return;
-      if (pending && text.toLowerCase() !== 'start over') return;
+      if (pending && !isResetCommand(text)) return;
       if (!started) { started = true; }
       input.value = ''; answer(text, emergencyChoice);
     }
