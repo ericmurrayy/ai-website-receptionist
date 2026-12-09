@@ -20,7 +20,10 @@
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="style.css?v=3">
-<style>@media(max-width:1000px){.contact-grid>.form-card{order:-1}}</style>
+<style>
+@media(max-width:1000px){.contact-grid>.form-card{order:-1}}
+.required-text-error{margin:0;color:#9f2525}
+</style>
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericmurrayy.github.io/ai-website-receptionist/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://ericmurrayy.github.io/ai-website-receptionist/contact.html"}]}</script>
@@ -53,7 +56,7 @@
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="contact-plan">I&rsquo;m interested in <span class="opt">(optional)</span></label><select id="contact-plan" name="plan" aria-describedby="contact-plan-rates"><option value="" selected>Choose a plan</option><option value="monthly">Monthly</option><option value="annual">Annual prepay</option><option value="question">Just a question</option></select><p id="contact-plan-rates" class="fine">AI Website Receptionist &mdash; monthly ($299/mo) or annual prepay ($2,990/yr).</p></div>
 <div class="row2">
-<div class="field"><label for="contact-name">Your name <span class="fine">(required)</span></label><input id="contact-name" name="name" autocomplete="name" maxlength="100" required></div>
+<div class="field"><label for="contact-name">Your name <span class="fine">(required)</span></label><p id="contact-name-error" class="fine required-text-error" hidden></p><input id="contact-name" name="name" autocomplete="name" maxlength="100" aria-describedby="contact-name-error" required></div>
 <div class="field"><label for="contact-email">Business email <span class="fine">(required)</span></label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
 </div>
 <div class="row2">
@@ -66,13 +69,56 @@
 <div class="field"><label for="contact-trade">Trade <span class="opt">(optional)</span></label><select id="contact-trade" name="trade"><option value="" selected>Select your trade (optional)</option><option>Plumbing</option><option>HVAC / heating &amp; cooling</option><option>Electrical</option><option>Roofing</option><option>Garage doors</option><option>Landscaping / lawn care</option><option>Cleaning</option><option>Pest control</option><option>Painting</option><option>General contracting / remodeling</option><option>Other local service</option></select></div>
 </div>
 <p id="contact-message-privacy" class="fine">Please don&rsquo;t include passwords, payment details or customer records.</p>
-<div class="field"><label for="contact-message">Your question or common questions from your customers <span class="fine">(required)</span></label><textarea id="contact-message" aria-describedby="contact-message-privacy" name="message" rows="5" maxlength="2000" required placeholder="Ask us about the service, or share questions your website visitors ask."></textarea></div>
+<div class="field"><label for="contact-message">Your question or common questions from your customers <span class="fine">(required)</span></label><p id="contact-message-error" class="fine required-text-error" hidden></p><textarea id="contact-message" aria-describedby="contact-message-privacy contact-message-error" name="message" rows="5" maxlength="2000" required placeholder="Ask us about the service, or share questions your website visitors ask."></textarea></div>
 <div class="callout" style="margin:8px 0 16px"><strong>Before you send.</strong> We keep what you type here, and the form is delivered through FormSubmit; the <a href="privacy.html">privacy notice</a> lists who handles it. We use it to reply to you. Sending does not charge you, sign you up or start any work. Plans shown: monthly $299/mo (cancel any time; see <a href="refund.html">refunds and cancellation</a>) or annual prepay $2,990/yr.</div>
 <button class="btn lg" type="submit">Send my inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </fieldset></form>
 </div>
 </div></section>
 <script>(function(){var p=new URLSearchParams(location.search).getAll("plan");if(p.length!==1||(p[0]!=="monthly"&&p[0]!=="annual"))return;var s=document.getElementById("contact-plan");s.value=p[0];})();</script>
+<script>
+(function () {
+  const form = document.getElementById('intake');
+  const fields = [
+    ['name', 'Enter your name, not just spaces.'],
+    ['message', 'Enter a question or message before sending.']
+  ];
+
+  function validate([name, correction], showError = false) {
+    const field = form.elements.namedItem(name);
+    const error = document.getElementById(field.id + '-error');
+    // Leave truly empty fields to native required validation, and keep the entered text intact.
+    const blank = field.value !== '' && !field.value.trim();
+    field.setCustomValidity(blank ? correction : '');
+    if (blank && showError) {
+      error.textContent = correction;
+      error.hidden = false;
+      field.setAttribute('aria-invalid', 'true');
+    } else if (!blank) {
+      error.hidden = true;
+      error.textContent = '';
+      field.removeAttribute('aria-invalid');
+    }
+    return blank;
+  }
+
+  for (const entry of fields) {
+    const field = form.elements.namedItem(entry[0]);
+    field.addEventListener('input', () => validate(entry));
+    field.addEventListener('change', () => validate(entry));
+    field.addEventListener('invalid', () => validate(entry, true));
+  }
+  window.addEventListener('pageshow', () => fields.forEach(entry => validate(entry)));
+  form.addEventListener('submit', event => {
+    // Recheck in case an autofill or script changed a value without firing input.
+    const blanks = fields.map(entry => validate(entry));
+    if (blanks.includes(true)) {
+      event.preventDefault();
+      form.reportValidity();
+    }
+  });
+})();
+</script>
 </main>
 <footer class="site-footer"><div class="shell">
 <div class="foot-grid">
