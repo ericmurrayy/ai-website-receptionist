@@ -154,6 +154,10 @@
     function isResetCommand(text) {
       return /^start over[.!?]?$/i.test(text);
     }
+    // Match whole refusals, not a phrase that happens to appear inside a job or town.
+    function isCallbackRefusal(text) {
+      return /^(?:please,?\s+)?(?:no (?:callback|call back)|i (?:don['’]t|do not) want (?:a )?(?:callback|call back)|(?:don['’]t|do not) call me(?: back)?)(?:,?\s+(?:please|thanks|thank you))?[.!?]*$/.test(text);
+    }
     function answer(q, emergencyChoice) {
       var t = q.toLowerCase();
       var startingOver = isResetCommand(q);
@@ -162,7 +166,8 @@
       var isUrgencyChoice = emergencyChoice && t === 'emergency' && key === 'urgency';
       var needsWarning = !startingOver && !isUrgencyChoice && explicitHazard(t);
       var command = t.replace(/[.!?]$/, '');
-      var canceling = key && (command === 'cancel callback' || command === 'cancel' || command === 'stop');
+      var refusing = isCallbackRefusal(t);
+      var canceling = key && (refusing || command === 'cancel callback' || command === 'cancel' || command === 'stop');
       // Commands and warnings keep their precedence. Never put rejected phone text in the log.
       if (key === 'phone' && !startingOver && !needsWarning && !canceling && !looksLikeDemoPhone(q)) {
         botSay('Use a made-up phone number in a format like (202) 555-0117.', [cancelCallback]); return;
@@ -190,7 +195,11 @@
         if (state.step + 1 < STEPS.length) askStep(state.step + 1); else finishLead();
         return;
       }
-      // A cancellation request must not reach the generic callback keyword match.
+      // A refusal or cancellation must not reach the generic callback keyword match.
+      if (refusing) {
+        botSay('Understood. No callback was requested.', suggestions);
+        return;
+      }
       if (command === 'cancel callback') {
         botSay('No callback preview is in progress.', suggestions);
         return;
