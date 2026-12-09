@@ -61,6 +61,11 @@
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
       emergency,
+      // Explain the demo without treating these whole questions as requests for a callback.
+      {
+        pattern: /^(?:is this (?:a real call[ -]?back|(?:just )?a call[ -]?back (?:demo|preview))|how does the call[ -]?back (?:demo|preview) work|what happens in the call[ -]?back (?:demo|preview))[.!?]*$/,
+        a: 'This is a fictional, browser-only preview. Use made-up details if you want to see a sample callback request. Nothing will be sent, and no one will call you.'
+      },
       // Heat pumps are out of scope, even when a routine question mentions heating or price.
       { pattern: /\bheat(?:\s+|-)pumps?\b/, a: outsideExample.a, chips: outsideExample.chips },
       { k: ['area', 'town', 'serve', 'cover', 'near', 'come to', 'lowell', 'chelmsford', 'zip', 'location', 'where'], a: "The fictional example covers Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. This demo does not contact an owner.", chips: ['Request a callback', 'What are your hours?'] },
