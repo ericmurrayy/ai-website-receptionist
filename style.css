@@ -366,8 +366,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
 .lead-mail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.86rem;box-shadow:var(--shadow-sm);animation:pop .4s ease both}
 .lead-mail .mh{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .lead-mail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
-.lead-mail dt{color:var(--muted)}.lead-mail dd{margin:0;font-weight:600}
-.lead-mail .lead-job{overflow-wrap:anywhere}
+.lead-mail dt{color:var(--muted)}.lead-mail dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 @media(max-width:760px){
   /* Leave room for the shell, card and label even if the transcript overflows. */
   .lead-mail .lead-job{max-inline-size:max(8ch,calc(100vw - 200px))}
@@ -454,6 +453,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   .ind-grid{grid-template-columns:repeat(2,1fr)}
   .qlist{grid-template-columns:1fr}
   .demo{height:560px}
+  /* Keep the no-send notice above the wrapped callback card in view. */
+  .try .demo:has(.lead-mail){height:600px}
   .tool-in,.tool-out{padding:24px 20px}
 }
 
