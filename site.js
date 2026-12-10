@@ -107,7 +107,8 @@
     function isEstimateFeeQuestion(t) {
       return /^(?:(?:(?:what|how much) )?do you charge for (?:an? |the )?(?:estimates?|diagnostics?|(?:service |diagnostic )?(?:visits?|calls?))|(?:are|is) (?:an? |the )?(?:estimates?|diagnostics?) free)[.!?]*$/.test(t) ||
         /^(?:how much is|what is|what['’]s|is there|do you have|do you charge) (?:a |the |your )?(?:estimate|diagnostic|service call|visit) fee[.!?]*$/.test(t) ||
-        /^how much (?:does (?:an? |the )?(?:estimate|diagnostic|service call|visit) cost|are (?:estimates|diagnostics)|do (?:estimates|diagnostics) cost)[.!?]*$/.test(t);
+        /^how much (?:does (?:an? |the )?(?:estimate|diagnostic|service call|visit) cost|are (?:estimates|diagnostics)|do (?:estimates|diagnostics) cost)[.!?]*$/.test(t) ||
+        /^(?:do you offer (?:a free estimate|free estimates)|do you charge a fee for (?:an estimate|estimates)|how much is (?:a|the) visit)[.!?]*$/.test(t);
     }
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
