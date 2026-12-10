@@ -404,8 +404,11 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
 .range small{display:block;color:var(--muted);font-size:.8rem;margin-top:6px}
 input[type=range]{-webkit-appearance:none;appearance:none;padding:0;border:0;height:8px;border-radius:6px;background:linear-gradient(90deg,var(--brand) var(--p,50%),#e3e8ef var(--p,50%));box-shadow:none}
 input[type=range]:focus{box-shadow:none}
+#calc input[type=range]:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:var(--shadow);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--brand);cursor:pointer}
+/* Forced colors suppress the progress gradient. Use the user's foreground for a solid rail. */
+@media (forced-colors:active){#calc input[type=range]{background:CanvasText}}
 .grade{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;font-size:2.4rem;font-weight:800;color:#fff;background:var(--brand-2);margin-bottom:12px;transition:background .3s}
 .meter{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 4px}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--brand-2));transition:width .6s cubic-bezier(.2,.7,.2,1)}
