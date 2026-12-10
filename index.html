@@ -20,6 +20,12 @@
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="style.css?v=3">
+<style>
+/* The shared calculator binds the sliders and fills the result before writing #r-be last. */
+#calculator #calc:has(#r-be:not(:empty)){display:grid!important}
+#calculator:has(#r-be:not(:empty)) .calc-instructions{display:block!important}
+#calculator:has(#r-be:not(:empty)) .calc-unavailable{display:none}
+</style>
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://ericmurrayy.github.io/ai-website-receptionist/#org", "name": "Trade Reception", "url": "https://ericmurrayy.github.io/ai-website-receptionist/", "logo": "https://ericmurrayy.github.io/ai-website-receptionist/favicon.svg", "image": "https://ericmurrayy.github.io/ai-website-receptionist/og.png", "description": "Explore a proposed website chat setup for local trade businesses, with owner-approved answers and a plan for callback requests.", "priceRange": "$299/month", "founder": {"@type": "Person", "name": "Eric Murray"}, "parentOrganization": {"@type": "Organization", "name": "Trade Teardown"}, "address": {"@type": "PostalAddress", "streetAddress": "331 Boston Rd", "addressLocality": "Chelmsford", "addressRegion": "MA", "postalCode": "01824", "addressCountry": "US"}, "areaServed": {"@type": "Country", "name": "United States"}, "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "url": "https://ericmurrayy.github.io/ai-website-receptionist/contact.html", "availableLanguage": "English"}}</script>
@@ -123,8 +129,9 @@
 </div></div></section>
 
 <section class="section" id="calculator"><div class="shell">
-<div class="section-head"><p class="eyebrow">Free tool</p><h2>What could unanswered website questions be worth?</h2><p class="lede">The sliders start with example values, not data about your business. Use your own estimates, or treat the result as a hypothetical example.</p></div>
-<div class="tool" id="calc">
+<div class="section-head"><p class="eyebrow">Free tool</p><h2>What could unanswered website questions be worth?</h2><p class="lede calc-instructions" style="display:none">The sliders start with example values, not data about your business. Use your own estimates, or treat the result as a hypothetical example.</p></div>
+<div class="center calc-unavailable"><p class="lede"><strong>Calculator unavailable.</strong> No estimate was calculated. You can still <a href="guide-check-website-contact-form.html">check whether your website contact form reaches your inbox</a>.</p></div>
+<div class="tool" id="calc" style="display:none">
 <div class="tool-in">
 <div class="range"><div class="range-top"><label for="c-visits">Website visitors per month</label><output id="o-visits"></output></div><input type="range" id="c-visits" min="0" max="5000" step="50" value="800" aria-describedby="hint-visits"><small id="hint-visits">Check Google Analytics or your website builder&rsquo;s stats.</small></div>
 <div class="range"><div class="range-top"><label for="c-leave">Visitors with a question who leave without asking</label><output id="o-leave"></output></div><input type="range" id="c-leave" min="0" max="15" step="0.5" value="4" aria-describedby="hint-leave"><small id="hint-leave">Estimate the share of all monthly visitors who might leave with an unanswered question. This is not a measured lead count.</small></div>
@@ -133,10 +140,10 @@
 </div>
 <div class="tool-out" aria-live="polite">
 <h3>Estimated gross job revenue in this scenario</h3>
-<div class="big" id="r-rev">$0</div>
-<p class="sub"><b id="r-leads">0</b> missed questions &rarr; <b id="r-jobs">0</b> possible jobs</p>
+<div class="big" id="r-rev"></div>
+<p class="sub"><b id="r-leads"></b> missed questions &rarr; <b id="r-jobs"></b> possible jobs</p>
 <hr>
-<p class="sub">Estimated extra callback requests to generate $299 in gross job revenue, using your inputs: <b id="r-be" style="color:#fff">&mdash;</b>. The $299 is the monthly plan price, shown only for comparison. Gross revenue is not profit, break-even, or a guarantee.</p>
+<p class="sub">Estimated extra callback requests to generate $299 in gross job revenue, using your inputs: <b id="r-be" style="color:#fff"></b>. The $299 is the monthly plan price, shown only for comparison. Gross revenue is not profit, break-even, or a guarantee.</p>
 <a class="btn light" href="contact.html" style="align-self:flex-start;margin-top:10px">Ask about website chat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></div>
 </div></section>
