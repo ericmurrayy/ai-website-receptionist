@@ -88,6 +88,16 @@
       return /^(?:(?:what|which) (?:towns?|cities|areas?|locations?|zip codes?) do you (?:cover|serve|work in)|where do you (?:work|serve|provide service)|what(?: is|['’]s) your service area)[.!?]*$/.test(t) ||
         /^(?:(?:do|can|will|would) you (?:cover|serve|work in|come to) .+|is .+ in your service area)[.!?]*$/.test(t);
     }
+    var officeHours = {
+      k: ['hour', 'open', 'close', 'weekend', 'saturday', 'sunday', 'today', 'tonight'],
+      a: "The fictional business lists office hours Monday to Friday 7 AM to 6 PM and Saturday 8 AM to noon. This demo cannot provide emergency service.",
+      chips: ['Request a callback', 'Do you charge for estimates?']
+    };
+    // At the job prompt, match whole hours questions, not words that can describe a repair.
+    function isOfficeHoursQuestion(t) {
+      return /^(?:(?:what (?:are|is)|what['’]s) your (?:(?:office|business|opening) )?hours|(?:office|business|opening) hours)[.!?]*$/.test(t) ||
+        /^(?:(?:when|what time) (?:do you (?:open|close)|are you (?:open|closed))|(?:are you (?:open|closed)|do you (?:open|close)))(?: (?:today|tomorrow|tonight|(?:on )?(?:weekdays?|weekends?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?)))?[.!?]*$/.test(t);
+    }
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
       emergency,
@@ -98,7 +108,7 @@
       coverage,
       // Match whole affirmative requests before the hours entry sees "today" or "tonight".
       { pattern: /^(?:(?:(?:can|could|would|will) (?:you|someone|somebody) )?(?:please,? )?call me(?: back)?|(?:(?:can|could|may) i (?:get|request)|i(?:['’]d| would) like(?: to request)?|(?:please )?request) a call ?back) (?:(?:later )?today|tonight)(?:,? please)?[.!?]*$/, lead: true },
-      { k: ['hour', 'open', 'close', 'weekend', 'saturday', 'sunday', 'today', 'tonight'], a: "The fictional business lists office hours Monday to Friday 7 AM to 6 PM and Saturday 8 AM to noon. This demo cannot provide emergency service.", chips: ['Request a callback', 'Do you charge for estimates?'] },
+      officeHours,
       { k: ['price', 'cost', 'charge', 'how much', 'estimate', 'quote', 'fee', 'expensive'], a: "The fictional plumbing business charges an $89 diagnostic fee, waived if you go ahead with the repair. In the example, water heater and boiler replacement estimates are free. Exact repair prices depend on the job, so the owner quotes those in person.", chips: ['Request a callback', 'Do you fix water heaters?'] },
       { k: ['water heater', 'hot water', 'tank', 'tankless'], a: "The fictional example repairs and replaces tank and tankless water heaters. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'Do you charge for estimates?'] },
       { k: ['drain', 'clog', 'toilet', 'sewer', 'backup', 'sink'], a: "The fictional example clears clogged drains and sewer lines and provides camera inspections. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'Is this an emergency?'] },
@@ -231,6 +241,7 @@
         }
         if (clarifying || pricingQuestion) { askStep(state.step, clarifying ? callbackExplanation : productPricing); return; }
         if (key === 'town' && isCoverageQuestion(t)) { askStep(state.step, coverage); return; }
+        if (key === 'job' && isOfficeHoursQuestion(t)) { askStep(state.step, officeHours); return; }
         var value = key === 'job' ? q.trim() : q.trim().slice(0, 80);
         if (key === 'urgency') {
           value = STEPS[state.step][2].find(function (label) {
