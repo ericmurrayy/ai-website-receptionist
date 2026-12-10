@@ -78,6 +78,16 @@
         log.scrollTop = log.scrollHeight;
       }
     };
+    var coverage = {
+      k: ['area', 'town', 'serve', 'cover', 'near', 'come to', 'lowell', 'chelmsford', 'zip', 'location', 'where'],
+      a: "The fictional example covers Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. This demo does not contact an owner.",
+      chips: ['Request a callback', 'What are your hours?']
+    };
+    // During town entry, require question wording, not an idle FAQ keyword or a town name.
+    function isCoverageQuestion(t) {
+      return /^(?:(?:what|which) (?:towns?|cities|areas?|locations?|zip codes?) do you (?:cover|serve|work in)|where do you (?:work|serve|provide service)|what(?: is|['’]s) your service area)[.!?]*$/.test(t) ||
+        /^(?:(?:do|can|will|would) you (?:cover|serve|work in|come to) .+|is .+ in your service area)[.!?]*$/.test(t);
+    }
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
       emergency,
@@ -85,7 +95,7 @@
       productPricing,
       // Heat pumps are out of scope, even when a routine question mentions heating or price.
       { pattern: /\bheat(?:\s+|-)pumps?\b/, a: outsideExample.a, chips: outsideExample.chips },
-      { k: ['area', 'town', 'serve', 'cover', 'near', 'come to', 'lowell', 'chelmsford', 'zip', 'location', 'where'], a: "The fictional example covers Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. This demo does not contact an owner.", chips: ['Request a callback', 'What are your hours?'] },
+      coverage,
       // Match whole affirmative requests before the hours entry sees "today" or "tonight".
       { pattern: /^(?:(?:(?:can|could|would|will) (?:you|someone|somebody) )?(?:please,? )?call me(?: back)?|(?:(?:can|could|may) i (?:get|request)|i(?:['’]d| would) like(?: to request)?|(?:please )?request) a call ?back) (?:(?:later )?today|tonight)(?:,? please)?[.!?]*$/, lead: true },
       { k: ['hour', 'open', 'close', 'weekend', 'saturday', 'sunday', 'today', 'tonight'], a: "The fictional business lists office hours Monday to Friday 7 AM to 6 PM and Saturday 8 AM to noon. This demo cannot provide emergency service.", chips: ['Request a callback', 'Do you charge for estimates?'] },
@@ -220,6 +230,7 @@
           return;
         }
         if (clarifying || pricingQuestion) { askStep(state.step, clarifying ? callbackExplanation : productPricing); return; }
+        if (key === 'town' && isCoverageQuestion(t)) { askStep(state.step, coverage); return; }
         var value = key === 'job' ? q.trim() : q.trim().slice(0, 80);
         if (key === 'urgency') {
           value = STEPS[state.step][2].find(function (label) {
