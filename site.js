@@ -27,6 +27,21 @@
     }).observe(hero);
   }
 
+  /* Keep the mobile disclosure out of the way of keyboard focus. */
+  document.querySelectorAll('details.mnav').forEach(function (menu) {
+    var summary = menu.querySelector('summary');
+    menu.addEventListener('focusout', function (event) {
+      if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    menu.addEventListener('keydown', function (event) {
+      if (!menu.open || event.key !== 'Escape') return;
+      event.preventDefault();
+      // Transfer keyboard focus before hiding the currently focused link.
+      summary.focus({ focusVisible: true });
+      menu.open = false;
+    });
+  });
+
   /* Close mobile menu after tapping a link */
   document.querySelectorAll('.mnav .panel a').forEach(function (a) {
     a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; });
