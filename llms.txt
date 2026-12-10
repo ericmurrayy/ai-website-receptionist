@@ -1,6 +1,6 @@
-# Trade Reception (AI Website Receptionist)
+# OneMode Website Assistant (AI Website Receptionist)
 
-> An AI website receptionist for local trade businesses (plumbing, HVAC, electrical, roofing, garage door). The proposed setup plan describes owner-approved answers, callback fields and a proposed notification route for your website. $299/month or $2,990/year. Monthly service is month-to-month; annual cancellation requires 30 days written notice, with unused whole calendar months refunded pro rata. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
+> An AI website receptionist for local trade businesses (plumbing, HVAC, electrical, roofing, garage door). The proposed setup plan describes owner-approved answers, callback fields and a proposed notification route for your website. Included in OneMode Pro (https://murrayshq.com/onemode), $299/month, month-to-month. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
 
 Key facts:
 - Clearly labeled as AI; never poses as a person.
@@ -16,7 +16,7 @@ Key facts:
 - [How it works and pricing](https://ericmurrayy.github.io/ai-website-receptionist/product.html)
 - [Scripted preview](https://ericmurrayy.github.io/ai-website-receptionist/try.html): browser-only example for a fictional plumbing company; no callback request is submitted
 - [FAQ](https://ericmurrayy.github.io/ai-website-receptionist/faq.html)
-- [About](https://ericmurrayy.github.io/ai-website-receptionist/about.html): background on Trade Reception, operator details (Trade Teardown / Eric Murray in Chelmsford, MA), and why website chat is built for trades
+- [About](https://ericmurrayy.github.io/ai-website-receptionist/about.html): background on OneMode Website Assistant, operator details (Trade Teardown / Eric Murray in Chelmsford, MA), and why website chat is built for trades
 - [Guides](https://ericmurrayy.github.io/ai-website-receptionist/guides.html): index of free guides and tools for trade business websites
 - [Contact us about this service](https://ericmurrayy.github.io/ai-website-receptionist/contact.html): intake form to discuss a setup plan
 
@@ -59,4 +59,4 @@ Key facts:
 - [Refunds](https://ericmurrayy.github.io/ai-website-receptionist/refund.html)
 
 ## Related
-- [GBP Review Care](https://ericmurrayy.github.io/gbp-review-care/): Google review replies and Business Profile upkeep, $249/month
+- [OneMode Review Care](https://ericmurrayy.github.io/gbp-review-care/): Google review replies and Business Profile upkeep, included in OneMode Premium ($499/month)

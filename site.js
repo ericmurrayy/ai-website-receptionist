@@ -87,7 +87,7 @@
       onReply: function (reply) {
         var link = document.createElement('a');
         link.href = 'pricing.html';
-        link.textContent = 'See Trade Reception pricing';
+        link.textContent = 'See OneMode Pro pricing';
         reply.appendChild(document.createElement('br'));
         reply.appendChild(link);
         log.scrollTop = log.scrollHeight;
