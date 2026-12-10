@@ -138,6 +138,8 @@
       if (callbackExplanation.pattern.test(text)) return callbackExplanation;
       if (productPricing.pattern.test(text)) return productPricing;
       if (isWaterHeaterServiceQuestion(text)) return waterHeaterService;
+      // Keep whole heat-pump service questions separate from descriptions of the job.
+      if (/^(?:do|can|could|will|would) you (?:service|fix|repair|replace|install|work on) (?:a |the )?heat(?:\s+|-)pumps?[.!?]*$/.test(text)) return outsideExample;
       if (isCoverageQuestion(text)) return coverage;
       if (isOfficeHoursQuestion(text)) return officeHours;
       if (isEstimateFeeQuestion(text)) return estimateFees;
