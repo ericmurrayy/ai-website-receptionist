@@ -83,7 +83,7 @@
       a: "The fictional example covers Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. This demo does not contact an owner.",
       chips: ['Request a callback', 'What are your hours?']
     };
-    // During town entry, require question wording, not an idle FAQ keyword or a town name.
+    // During callbacks, require question wording, not an idle FAQ keyword or a town name.
     function isCoverageQuestion(t) {
       return /^(?:(?:what|which) (?:towns?|cities|areas?|locations?|zip codes?) do you (?:cover|serve|work in)|where do you (?:work|serve|provide service)|what(?: is|['’]s) your service area)[.!?]*$/.test(t) ||
         /^(?:(?:do|can|will|would) you (?:cover|serve|work in|come to) .+|is .+ in your service area)[.!?]*$/.test(t);
@@ -103,7 +103,7 @@
       a: "The fictional plumbing business charges an $89 diagnostic fee, waived if you go ahead with the repair. In the example, water heater and boiler replacement estimates are free. Exact repair prices depend on the job, so the owner quotes those in person.",
       chips: ['Request a callback', 'Do you fix water heaters?']
     };
-    // Only whole fee questions interrupt job entry; an estimate request can be the job itself.
+    // Only whole fee questions interrupt a callback; an estimate request can be the job itself.
     function isEstimateFeeQuestion(t) {
       return /^(?:(?:(?:what|how much) )?do you charge for (?:an? |the )?(?:estimates?|diagnostics?|(?:service |diagnostic )?(?:visits?|calls?))|(?:are|is) (?:an? |the )?(?:estimates?|diagnostics?) free)[.!?]*$/.test(t) ||
         /^(?:how much is|what is|what['’]s|is there|do you have|do you charge) (?:a |the |your )?(?:estimate|diagnostic|service call|visit) fee[.!?]*$/.test(t) ||
@@ -115,9 +115,18 @@
       a: "The fictional example repairs and replaces tank and tankless water heaters. You can preview a callback request; nothing will be sent.",
       chips: ['Request a callback', 'Do you charge for estimates?']
     };
-    // At the name step, match a whole service question, not an idle FAQ keyword.
+    // Match a whole service question, not an idle FAQ keyword.
     function isWaterHeaterServiceQuestion(t) {
       return /^(?:do|can) you (?:fix|repair|replace) (?:a |the )?water heaters?[.!?]*$/.test(t);
+    }
+    function callbackAside(text) {
+      if (callbackExplanation.pattern.test(text)) return callbackExplanation;
+      if (productPricing.pattern.test(text)) return productPricing;
+      if (isWaterHeaterServiceQuestion(text)) return waterHeaterService;
+      if (isCoverageQuestion(text)) return coverage;
+      if (isOfficeHoursQuestion(text)) return officeHours;
+      if (isEstimateFeeQuestion(text)) return estimateFees;
+      return null;
     }
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
@@ -236,11 +245,9 @@
       var command = t.replace(/[.!?]$/, '');
       var refusing = isCallbackRefusal(t);
       var canceling = key && (refusing || command === 'cancel callback' || command === 'cancel' || command === 'stop');
-      var clarifying = key && callbackExplanation.pattern.test(t);
-      var pricingQuestion = key && productPricing.pattern.test(t);
-      var hoursQuestion = (key === 'phone' || key === 'job') && isOfficeHoursQuestion(t);
+      var aside = key && callbackAside(t);
       // Commands and warnings keep their precedence. Never put rejected phone text in the log.
-      if (key === 'phone' && !startingOver && !needsWarning && !canceling && !clarifying && !pricingQuestion && !hoursQuestion && !looksLikeDemoPhone(q)) {
+      if (key === 'phone' && !startingOver && !needsWarning && !canceling && !aside && !looksLikeDemoPhone(q)) {
         botSay('Use a made-up phone number in a format like (202) 555-0117.', [cancelCallback]); return;
       }
       var userBubble = bubble(esc(q), 'me');
@@ -261,11 +268,7 @@
           botSay('Callback preview canceled. Nothing was sent.', suggestions, null, false, true);
           return;
         }
-        if (clarifying || pricingQuestion) { askStep(state.step, clarifying ? callbackExplanation : productPricing); return; }
-        if (key === 'name' && isWaterHeaterServiceQuestion(t)) { askStep(state.step, waterHeaterService); return; }
-        if (key === 'town' && isCoverageQuestion(t)) { askStep(state.step, coverage); return; }
-        if (hoursQuestion) { askStep(state.step, officeHours); return; }
-        if (key === 'job' && isEstimateFeeQuestion(t)) { askStep(state.step, estimateFees); return; }
+        if (aside) { askStep(state.step, aside); return; }
         var value = key === 'job' ? q.trim() : q.trim().slice(0, 80);
         if (key === 'urgency') {
           value = STEPS[state.step][2].find(function (label) {
