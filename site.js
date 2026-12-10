@@ -138,13 +138,13 @@
         } else if (restoreFocus && document.activeElement === document.body) input.focus({ preventScroll: true });
       }, reduce ? 50 : 650 + Math.min(900, text.length * 8));
     }
-    function askStep(i, clarify) {
+    function askStep(i, aside) {
       state.step = i; var s = STEPS[i];
       var prompt = s[1].replace('{name}', state.lead.name || '');
-      if (clarify) prompt = callbackExplanation.a + '\n\nTo continue: ' + prompt + ' Or choose Cancel callback.';
+      if (aside) prompt = aside.a + '\n\nTo continue: ' + prompt + ' Or choose Cancel callback.';
       else if (s[0] === 'name') prompt = 'Sure. ' + prompt;
       // Only the phone prompt echoes a field (the name) before completion.
-      botSay(prompt, (s[2] || []).concat(cancelCallback), null,
+      botSay(prompt, (s[2] || []).concat(cancelCallback), aside && aside.onReply,
         s[0] === 'urgency', false, s[0] === 'phone' ? state.callbackDetails : null);
     }
     function finishLead() {
@@ -196,8 +196,9 @@
       var refusing = isCallbackRefusal(t);
       var canceling = key && (refusing || command === 'cancel callback' || command === 'cancel' || command === 'stop');
       var clarifying = key && callbackExplanation.pattern.test(t);
+      var pricingQuestion = key && productPricing.pattern.test(t);
       // Commands and warnings keep their precedence. Never put rejected phone text in the log.
-      if (key === 'phone' && !startingOver && !needsWarning && !canceling && !clarifying && !looksLikeDemoPhone(q)) {
+      if (key === 'phone' && !startingOver && !needsWarning && !canceling && !clarifying && !pricingQuestion && !looksLikeDemoPhone(q)) {
         botSay('Use a made-up phone number in a format like (202) 555-0117.', [cancelCallback]); return;
       }
       var userBubble = bubble(esc(q), 'me');
@@ -218,7 +219,7 @@
           botSay('Callback preview canceled. Nothing was sent.', suggestions, null, false, true);
           return;
         }
-        if (clarifying) { askStep(state.step, true); return; }
+        if (clarifying || pricingQuestion) { askStep(state.step, clarifying ? callbackExplanation : productPricing); return; }
         state.callbackDetails.push(userBubble);
         state.lead[key] = key === 'job' ? q.trim() : q.trim().slice(0, 80);
         if (state.step + 1 < STEPS.length) askStep(state.step + 1); else finishLead();
