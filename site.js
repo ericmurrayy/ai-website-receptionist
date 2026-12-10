@@ -63,17 +63,33 @@
       pattern: /^(?:is this (?:a real call[ -]?back|(?:just )?a call[ -]?back (?:demo|preview))|how does the call[ -]?back (?:demo|preview) work|what happens in the call[ -]?back (?:demo|preview))[.!?]*$/,
       a: 'This is a fictional, browser-only preview. Use made-up details if you want to see a sample callback request. Nothing will be sent, and no one will call you.'
     };
+    var productName = '(?:trade reception|(?:(?:your|the) )?ai (?:website )?receptionist)';
+    var productPricing = {
+      // Require a price question about the named product, not just a price keyword.
+      pattern: new RegExp('^(?:(?:how much|what) does ' + productName + ' cost|(?:how much is|what(?: is|[\'’]s) the (?:price|cost) of) ' + productName + '|' + productName + ' pricing)[.!?]*$'),
+      a: 'The plumbing example is fictional.',
+      chips: ['Start over'],
+      onReply: function (reply) {
+        var link = document.createElement('a');
+        link.href = 'pricing.html';
+        link.textContent = 'See Trade Reception pricing';
+        reply.appendChild(document.createElement('br'));
+        reply.appendChild(link);
+        log.scrollTop = log.scrollHeight;
+      }
+    };
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
       emergency,
       callbackExplanation,
+      productPricing,
       // Heat pumps are out of scope, even when a routine question mentions heating or price.
       { pattern: /\bheat(?:\s+|-)pumps?\b/, a: outsideExample.a, chips: outsideExample.chips },
       { k: ['area', 'town', 'serve', 'cover', 'near', 'come to', 'lowell', 'chelmsford', 'zip', 'location', 'where'], a: "The fictional example covers Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. This demo does not contact an owner.", chips: ['Request a callback', 'What are your hours?'] },
       // Match whole affirmative requests before the hours entry sees "today" or "tonight".
       { pattern: /^(?:(?:(?:can|could|would|will) (?:you|someone|somebody) )?(?:please,? )?call me(?: back)?|(?:(?:can|could|may) i (?:get|request)|i(?:['’]d| would) like(?: to request)?|(?:please )?request) a call ?back) (?:(?:later )?today|tonight)(?:,? please)?[.!?]*$/, lead: true },
       { k: ['hour', 'open', 'close', 'weekend', 'saturday', 'sunday', 'today', 'tonight'], a: "The fictional business lists office hours Monday to Friday 7 AM to 6 PM and Saturday 8 AM to noon. This demo cannot provide emergency service.", chips: ['Request a callback', 'Do you charge for estimates?'] },
-      { k: ['price', 'cost', 'charge', 'how much', 'estimate', 'quote', 'fee', 'expensive'], a: "There's an $89 diagnostic fee, which is waived if you go ahead with the repair. Free estimates on water heater and boiler replacements. Exact repair prices depend on the job, so the owner quotes those in person.", chips: ['Request a callback', 'Do you fix water heaters?'] },
+      { k: ['price', 'cost', 'charge', 'how much', 'estimate', 'quote', 'fee', 'expensive'], a: "The fictional plumbing business charges an $89 diagnostic fee, waived if you go ahead with the repair. In the example, water heater and boiler replacement estimates are free. Exact repair prices depend on the job, so the owner quotes those in person.", chips: ['Request a callback', 'Do you fix water heaters?'] },
       { k: ['water heater', 'hot water', 'tank', 'tankless'], a: "The fictional example repairs and replaces tank and tankless water heaters. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'Do you charge for estimates?'] },
       { k: ['drain', 'clog', 'toilet', 'sewer', 'backup', 'sink'], a: "The fictional example clears clogged drains and sewer lines and provides camera inspections. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'Is this an emergency?'] },
       { k: ['furnace', 'boiler', 'heat', 'heating', 'radiator'], a: "The fictional example services and replaces gas boilers and furnaces. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'What are your hours?'] },
@@ -113,7 +129,7 @@
         replyTimer = null; t.remove();
         var reply = bubble(esc(text).replace(/\n/g, '<br>'));
         if (callbackDetails) callbackDetails.push(reply);
-        setChips(list, urgencyChoices); if (cb) cb();
+        setChips(list, urgencyChoices); if (cb) cb(reply);
         setPending(false);
         if (returnInView) {
           var returnToComposer = resetFocus;
@@ -225,7 +241,7 @@
         if (!hit) continue;
         if (entry === emergency) { warn(); return; }
         if (entry.lead) { state = { mode: 'lead', lead: {}, callbackDetails: [] }; askStep(0); return; }
-        botSay(entry.a, entry.chips || ['Request a callback']); return;
+        botSay(entry.a, entry.chips || ['Request a callback'], entry.onReply); return;
       }
       botSay("I don't have an approved answer for that, so I won't guess. You can preview a callback request; this demo does not send it.", ['Request a callback', 'What do you fix?']);
     }
