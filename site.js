@@ -85,7 +85,7 @@
     ];
     var STEPS = [
       ['name', "Sure. What's your first name?"],
-      ['phone', "Thanks {name}. What's the best number to reach you?"],
+      ['phone', 'Thanks {name}. For this preview, use a made-up phone number like (202) 555-0117.'],
       ['job', 'What do you need help with?'],
       ['urgency', 'How urgent is it?', ['Emergency', 'Within a day or two', 'This week', 'Just getting a quote']],
       ['town', 'Last one: which town are you in?']
