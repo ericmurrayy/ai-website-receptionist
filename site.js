@@ -58,14 +58,15 @@
     }
     var emergency = { k: ['emergency', 'burst', 'flood', 'flooding', 'no heat', 'urgent', 'asap'], a: "This is a fictional demo and cannot provide emergency help or dispatch anyone. For an actual emergency, contact your local emergency services or a qualified professional." };
     var outsideExample = { a: "That service is outside the fictional example. The demo cannot pass your question to an owner.", chips: ['Request a callback', 'What do you fix?'] };
+    // Only these whole questions interrupt a preview or bypass idle callback keywords.
+    var callbackExplanation = {
+      pattern: /^(?:is this (?:a real call[ -]?back|(?:just )?a call[ -]?back (?:demo|preview))|how does the call[ -]?back (?:demo|preview) work|what happens in the call[ -]?back (?:demo|preview))[.!?]*$/,
+      a: 'This is a fictional, browser-only preview. Use made-up details if you want to see a sample callback request. Nothing will be sent, and no one will call you.'
+    };
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
       emergency,
-      // Explain the demo without treating these whole questions as requests for a callback.
-      {
-        pattern: /^(?:is this (?:a real call[ -]?back|(?:just )?a call[ -]?back (?:demo|preview))|how does the call[ -]?back (?:demo|preview) work|what happens in the call[ -]?back (?:demo|preview))[.!?]*$/,
-        a: 'This is a fictional, browser-only preview. Use made-up details if you want to see a sample callback request. Nothing will be sent, and no one will call you.'
-      },
+      callbackExplanation,
       // Heat pumps are out of scope, even when a routine question mentions heating or price.
       { pattern: /\bheat(?:\s+|-)pumps?\b/, a: outsideExample.a, chips: outsideExample.chips },
       { k: ['area', 'town', 'serve', 'cover', 'near', 'come to', 'lowell', 'chelmsford', 'zip', 'location', 'where'], a: "The fictional example covers Lowell, Chelmsford, Billerica, Tewksbury, Dracut, Westford and Tyngsborough. This demo does not contact an owner.", chips: ['Request a callback', 'What are your hours?'] },
@@ -84,7 +85,7 @@
       { k: ['thank', 'thanks', 'great', 'perfect'], a: "You're welcome! Anything else I can help with?" }
     ];
     var STEPS = [
-      ['name', "Sure. What's your first name?"],
+      ['name', "What's your first name?"],
       ['phone', 'Thanks {name}. For this preview, use a made-up phone number like (202) 555-0117.'],
       ['job', 'What do you need help with?'],
       ['urgency', 'How urgent is it?', ['Emergency', 'Within a day or two', 'This week', 'Just getting a quote']],
@@ -121,10 +122,13 @@
         } else if (restoreFocus && document.activeElement === document.body) input.focus({ preventScroll: true });
       }, reduce ? 50 : 650 + Math.min(900, text.length * 8));
     }
-    function askStep(i) {
+    function askStep(i, clarify) {
       state.step = i; var s = STEPS[i];
+      var prompt = s[1].replace('{name}', state.lead.name || '');
+      if (clarify) prompt = callbackExplanation.a + '\n\nTo continue: ' + prompt + ' Or choose Cancel callback.';
+      else if (s[0] === 'name') prompt = 'Sure. ' + prompt;
       // Only the phone prompt echoes a field (the name) before completion.
-      botSay(s[1].replace('{name}', state.lead.name || ''), (s[2] || []).concat(cancelCallback), null,
+      botSay(prompt, (s[2] || []).concat(cancelCallback), null,
         s[0] === 'urgency', false, s[0] === 'phone' ? state.callbackDetails : null);
     }
     function finishLead() {
@@ -175,8 +179,9 @@
       var command = t.replace(/[.!?]$/, '');
       var refusing = isCallbackRefusal(t);
       var canceling = key && (refusing || command === 'cancel callback' || command === 'cancel' || command === 'stop');
+      var clarifying = key && callbackExplanation.pattern.test(t);
       // Commands and warnings keep their precedence. Never put rejected phone text in the log.
-      if (key === 'phone' && !startingOver && !needsWarning && !canceling && !looksLikeDemoPhone(q)) {
+      if (key === 'phone' && !startingOver && !needsWarning && !canceling && !clarifying && !looksLikeDemoPhone(q)) {
         botSay('Use a made-up phone number in a format like (202) 555-0117.', [cancelCallback]); return;
       }
       var userBubble = bubble(esc(q), 'me');
@@ -197,6 +202,7 @@
           botSay('Callback preview canceled. Nothing was sent.', suggestions, null, false, true);
           return;
         }
+        if (clarifying) { askStep(state.step, true); return; }
         state.callbackDetails.push(userBubble);
         state.lead[key] = key === 'job' ? q.trim() : q.trim().slice(0, 80);
         if (state.step + 1 < STEPS.length) askStep(state.step + 1); else finishLead();
