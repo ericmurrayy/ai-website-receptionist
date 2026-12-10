@@ -76,7 +76,7 @@ async function capture(page, name) {
 }
 
 async function reachSummary(page) {
-  for (const selector of ['.skip', '.site-header .brand', summary]) {
+  for (const selector of ['.skip', '.om-band a:nth-of-type(1)', '.om-band a:nth-of-type(2)', '.site-header .brand', summary]) {
     await page.keyboard.press('Tab');
     assert.ok((await focusState(page, selector)).focused, `Tab focuses ${selector}`);
   }
@@ -169,7 +169,7 @@ test('touch still toggles the native disclosure and opens the Industries section
 test('desktop Pricing tabs through primary nav without visiting the mobile menu', async (t) => {
   const page = await fixture(t, { width: 1200 });
   assert.equal(await page.locator(summary).isVisible(), false);
-  for (const selector of ['.skip', '.site-header .brand', ...destinations.map((href) => `.nav a[href="${href}"]`), breadcrumb]) {
+  for (const selector of ['.skip', '.om-band a:nth-of-type(1)', '.om-band a:nth-of-type(2)', '.site-header .brand', ...destinations.map((href) => `.nav a[href="${href}"]`), breadcrumb]) {
     await page.keyboard.press('Tab');
     assert.ok((await focusState(page, selector)).focused, `desktop Tab focuses ${selector}`);
   }
