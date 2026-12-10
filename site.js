@@ -93,7 +93,7 @@
       a: "The fictional business lists office hours Monday to Friday 7 AM to 6 PM and Saturday 8 AM to noon. This demo cannot provide emergency service.",
       chips: ['Request a callback', 'Do you charge for estimates?']
     };
-    // At the job prompt, match whole hours questions, not words that can describe a repair.
+    // In callback fields, match whole hours questions, not scattered keywords.
     function isOfficeHoursQuestion(t) {
       return /^(?:(?:what (?:are|is)|what['’]s) your (?:(?:office|business|opening) )?hours|(?:office|business|opening) hours)[.!?]*$/.test(t) ||
         /^(?:(?:when|what time) (?:do you (?:open|close)|are you (?:open|closed))|(?:are you (?:open|closed)|do you (?:open|close)))(?: (?:today|tomorrow|tonight|(?:on )?(?:weekdays?|weekends?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?)))?[.!?]*$/.test(t);
@@ -238,8 +238,9 @@
       var canceling = key && (refusing || command === 'cancel callback' || command === 'cancel' || command === 'stop');
       var clarifying = key && callbackExplanation.pattern.test(t);
       var pricingQuestion = key && productPricing.pattern.test(t);
+      var hoursQuestion = (key === 'phone' || key === 'job') && isOfficeHoursQuestion(t);
       // Commands and warnings keep their precedence. Never put rejected phone text in the log.
-      if (key === 'phone' && !startingOver && !needsWarning && !canceling && !clarifying && !pricingQuestion && !looksLikeDemoPhone(q)) {
+      if (key === 'phone' && !startingOver && !needsWarning && !canceling && !clarifying && !pricingQuestion && !hoursQuestion && !looksLikeDemoPhone(q)) {
         botSay('Use a made-up phone number in a format like (202) 555-0117.', [cancelCallback]); return;
       }
       var userBubble = bubble(esc(q), 'me');
@@ -263,7 +264,7 @@
         if (clarifying || pricingQuestion) { askStep(state.step, clarifying ? callbackExplanation : productPricing); return; }
         if (key === 'name' && isWaterHeaterServiceQuestion(t)) { askStep(state.step, waterHeaterService); return; }
         if (key === 'town' && isCoverageQuestion(t)) { askStep(state.step, coverage); return; }
-        if (key === 'job' && isOfficeHoursQuestion(t)) { askStep(state.step, officeHours); return; }
+        if (hoursQuestion) { askStep(state.step, officeHours); return; }
         if (key === 'job' && isEstimateFeeQuestion(t)) { askStep(state.step, estimateFees); return; }
         var value = key === 'job' ? q.trim() : q.trim().slice(0, 80);
         if (key === 'urgency') {
