@@ -110,6 +110,15 @@
         /^how much (?:does (?:an? |the )?(?:estimate|diagnostic|service call|visit) cost|are (?:estimates|diagnostics)|do (?:estimates|diagnostics) cost)[.!?]*$/.test(t) ||
         /^(?:do you offer (?:a free estimate|free estimates)|do you charge a fee for (?:an estimate|estimates)|how much is (?:a|the) visit)[.!?]*$/.test(t);
     }
+    var waterHeaterService = {
+      k: ['water heater', 'hot water', 'tank', 'tankless'],
+      a: "The fictional example repairs and replaces tank and tankless water heaters. You can preview a callback request; nothing will be sent.",
+      chips: ['Request a callback', 'Do you charge for estimates?']
+    };
+    // At the name step, match a whole service question, not an idle FAQ keyword.
+    function isWaterHeaterServiceQuestion(t) {
+      return /^(?:do|can) you (?:fix|repair|replace) (?:a |the )?water heaters?[.!?]*$/.test(t);
+    }
     var KB = [
       { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
       emergency,
@@ -122,7 +131,7 @@
       { pattern: /^(?:(?:(?:can|could|would|will) (?:you|someone|somebody) )?(?:please,? )?call me(?: back)?|(?:(?:can|could|may) i (?:get|request)|i(?:['’]d| would) like(?: to request)?|(?:please )?request) a call ?back) (?:(?:later )?today|tonight)(?:,? please)?[.!?]*$/, lead: true },
       officeHours,
       estimateFees,
-      { k: ['water heater', 'hot water', 'tank', 'tankless'], a: "The fictional example repairs and replaces tank and tankless water heaters. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'Do you charge for estimates?'] },
+      waterHeaterService,
       { k: ['drain', 'clog', 'toilet', 'sewer', 'backup', 'sink'], a: "The fictional example clears clogged drains and sewer lines and provides camera inspections. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'Is this an emergency?'] },
       { k: ['furnace', 'boiler', 'heat', 'heating', 'radiator'], a: "The fictional example services and replaces gas boilers and furnaces. You can preview a callback request; nothing will be sent.", chips: ['Request a callback', 'What are your hours?'] },
       { k: ['leak', 'drip', 'pipe', 'faucet'], a: "This fictional business example covers leaks, burst pipes, faucets and fixtures. This demo cannot dispatch help or request a callback.", chips: ['Request a callback', 'What areas do you cover?'] },
@@ -252,6 +261,7 @@
           return;
         }
         if (clarifying || pricingQuestion) { askStep(state.step, clarifying ? callbackExplanation : productPricing); return; }
+        if (key === 'name' && isWaterHeaterServiceQuestion(t)) { askStep(state.step, waterHeaterService); return; }
         if (key === 'town' && isCoverageQuestion(t)) { askStep(state.step, coverage); return; }
         if (key === 'job' && isOfficeHoursQuestion(t)) { askStep(state.step, officeHours); return; }
         if (key === 'job' && isEstimateFeeQuestion(t)) { askStep(state.step, estimateFees); return; }
