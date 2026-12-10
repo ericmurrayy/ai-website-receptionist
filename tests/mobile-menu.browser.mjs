@@ -145,7 +145,7 @@ test('reverse Tab leaves the disclosure without trapping focus and the menu can 
   assert.equal(await page.locator(`${menu} .panel a:focus`).textContent(), links[0]);
   await capture(page, 'reopened');
   await Promise.all([page.waitForURL(url('product.html')), page.keyboard.press('Enter')]);
-  assert.equal((await page.title()).includes('Trade Reception'), true);
+  assert.equal((await page.title()).includes('OneMode Website Assistant'), true);
   assert.equal(await menuIsOpen(page), false, 'destination starts with its menu closed');
 });
 
