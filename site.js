@@ -220,8 +220,18 @@
           return;
         }
         if (clarifying || pricingQuestion) { askStep(state.step, clarifying ? callbackExplanation : productPricing); return; }
+        var value = key === 'job' ? q.trim() : q.trim().slice(0, 80);
+        if (key === 'urgency') {
+          value = STEPS[state.step][2].find(function (label) {
+            return label.toLowerCase() === t && (t !== 'emergency' || isUrgencyChoice);
+          });
+          if (!value) {
+            askStep(state.step, { a: 'Choose an urgency option below. You can also type a non-emergency option.' });
+            return;
+          }
+        }
         state.callbackDetails.push(userBubble);
-        state.lead[key] = key === 'job' ? q.trim() : q.trim().slice(0, 80);
+        state.lead[key] = value;
         if (state.step + 1 < STEPS.length) askStep(state.step + 1); else finishLead();
         return;
       }
