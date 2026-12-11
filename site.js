@@ -73,6 +73,10 @@
     }
     var emergency = { k: ['emergency', 'burst', 'flood', 'flooding', 'no heat', 'urgent', 'asap'], a: "This is a fictional demo and cannot provide emergency help or dispatch anyone. For an actual emergency, contact your local emergency services or a qualified professional." };
     var outsideExample = { a: "That service is outside the fictional example. The demo cannot pass your question to an owner.", chips: ['Request a callback', 'What do you fix?'] };
+    var identity = {
+      k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'],
+      a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested."
+    };
     // Only these whole questions interrupt a preview or bypass idle callback keywords.
     var callbackExplanation = {
       pattern: /^(?:is this (?:a real call[ -]?back|(?:just )?a call[ -]?back (?:demo|preview))|how does the call[ -]?back (?:demo|preview) work|what happens in the call[ -]?back (?:demo|preview))[.!?]*$/,
@@ -135,6 +139,8 @@
       return /^(?:do|can) you (?:fix|repair|replace) (?:a |the )?water heaters?[.!?]*$/.test(t);
     }
     function callbackAside(text) {
+      // Match whole identity questions here; the idle keywords can be part of real callback details.
+      if (/^(?:are you|is this) (?:a (?:real person|person|real human|human|robot|bot|chatbot)|human|(?:an )?ai)[.!?]*$/.test(text)) return identity;
       if (callbackExplanation.pattern.test(text)) return callbackExplanation;
       if (productPricing.pattern.test(text)) return productPricing;
       if (isWaterHeaterServiceQuestion(text)) return waterHeaterService;
@@ -146,7 +152,7 @@
       return null;
     }
     var KB = [
-      { k: ['human', 'real person', 'robot', 'are you ai', 'bot', 'are you a person'], a: "This is a scripted, browser-only demonstration for a fictional business, not a person. Nothing you enter is sent and no callback is requested." },
+      identity,
       emergency,
       callbackExplanation,
       productPricing,
