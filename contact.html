@@ -23,6 +23,22 @@
 <style>
 @media(max-width:1000px){.contact-grid>.form-card{order:-1}}
 .required-text-error{margin:0;color:#9f2525}
+@media (forced-colors: active) {
+  /* Forced colors removes the shared focus shadow. Keep a separate keyboard ring. */
+  #intake :is(input, select, textarea):focus-visible {
+    outline: 3px solid CanvasText;
+    outline-offset: 2px;
+  }
+  /* Keep keyboard-focused fields and their rings clear of the sticky header. */
+  :root:has(#intake :focus-visible) {
+    scroll-behavior: auto;
+    scroll-padding-block: 75px 32px;
+  }
+  @media (max-width: 760px) {
+    /* The fixed inquiry shortcut can cover the bottom edge on phones. */
+    :root:has(#intake :focus-visible) { scroll-padding-block-end: 68px; }
+  }
+}
 </style>
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
