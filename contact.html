@@ -29,7 +29,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericmurrayy.github.io/ai-website-receptionist/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://ericmurrayy.github.io/ai-website-receptionist/contact.html"}]}</script>
 </head>
 <body class="recep">
-<a class="skip" href="#main">Skip to content</a><div class="om-band" style="background:#111;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Part of <a href="https://murrayshq.com/onemode" style="color:#fff">OneMode</a>, the all-in-one system for trade businesses. This is included in OneMode Pro ($299/month). <a href="https://hq-try.ericmurrayy.workers.dev/try" style="color:#fff">Try the live demo</a></div>
+<a class="skip" href="#main">Skip to content</a><div class="om-band" style="background:#111;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Website Assistant is included in <a href="https://yesonemode.com/" style="color:#fff">OneMode Pro</a> for $299/month. <a href="https://hq-try.ericmurrayy.workers.dev/try" style="color:#fff">Try the OneMode demo</a></div>
 <header class="site-header"><div class="shell bar">
 <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">OneMode <span>Website Assistant</span></a>
 <nav class="nav" aria-label="Primary"><a href="product.html">How it works</a><a href="try.html">Try it</a><a href="index.html#industries">Industries</a><a href="pricing.html">Pricing</a><a href="guides.html">Guides</a><a class="btn" href="contact.html">Contact us</a></nav>
@@ -40,8 +40,8 @@
 <section class="section tight"><div class="shell contact-grid">
 <div>
 <h2 style="font-size:1.6rem">What we would discuss</h2>
-<ol class="next-steps"><li><div><b>Website fit</b><span>We can discuss whether your current site allows a small JavaScript snippet and which questions visitors need answered.</span></div></li><li><div><b>A proposed setup and script</b><span>If you want to explore the service, we can discuss a proposed answer script based on your services, area and hours. You would review it before launch.</span></div></li><li><div><b>Approval before any payment</b><span>This form is an inquiry, not an order. Monthly or annual prepay; see the <a href="refund.html">cancellation terms</a>.</span></div></li><li><div><b>Written permission and a test before launch</b><span>If you proceed and approve the installation in writing, you or your website manager can add the snippet. A test request must reach your chosen inbox before launch.</span></div></li></ol>
-<div class="callout" style="margin-top:32px"><strong>No payment on this form.</strong> You only pay after you have seen and approved your setup plan. Monthly plans are month-to-month; annual prepay follows the <a href="refund.html">cancellation terms</a>.</div>
+<ol class="next-steps"><li><div><b>Website fit</b><span>We can discuss whether your current site allows a small JavaScript snippet and which questions visitors need answered.</span></div></li><li><div><b>A proposed setup and script</b><span>If you want to explore the service, we can discuss a proposed answer script based on your services, area and hours. You would review it before launch.</span></div></li><li><div><b>Approval before any payment</b><span>Sending a question is free. You can review the proposed setup before deciding whether to subscribe.</span></div></li><li><div><b>Written permission and a test before launch</b><span>If you proceed and approve the installation in writing, you or your website manager can add the snippet. A test request must reach your chosen inbox before launch.</span></div></li></ol>
+<div class="callout" style="margin-top:32px"><strong>No payment on this form.</strong> You only pay after you have seen and approved your setup plan. OneMode Pro costs $299 a month. See the <a href="refund.html">cancellation terms</a>.</div>
 <h3 style="font-size:1.1rem;margin-top:24px">After you send</h3><p>If we follow up, we use the email address you give. Nothing is installed on your website, and no payment is taken, until you have approved the setup plan and given written permission.</p>
 <p class="fine">For a question, you can leave the plan blank or select &ldquo;Just a question&rdquo;. This form is not for emergencies.</p>
 </div>
@@ -54,7 +54,7 @@
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="field"><label for="contact-plan">I&rsquo;m interested in <span class="opt">(optional)</span></label><select id="contact-plan" name="plan" aria-describedby="contact-plan-rates"><option value="" selected>Choose a plan</option><option value="monthly">Monthly</option><option value="question">Just a question</option></select><p id="contact-plan-rates" class="fine">AI Website Receptionist &mdash; monthly ($299/mo, OneMode Pro).</p></div>
+<div class="field"><label for="contact-plan">I&rsquo;m interested in <span class="opt">(optional)</span></label><select id="contact-plan" name="plan" aria-describedby="contact-plan-rates"><option value="" selected>Choose a plan</option><option value="monthly">Monthly</option><option value="question">Just a question</option></select><p id="contact-plan-rates" class="fine">Website Assistant is included in OneMode Pro for $299 a month.</p></div>
 <div class="row2">
 <div class="field"><label for="contact-name">Your name <span class="fine">(required)</span></label><p id="contact-name-error" class="fine required-text-error" hidden></p><input id="contact-name" name="name" autocomplete="name" maxlength="100" aria-describedby="contact-name-error" required></div>
 <div class="field"><label for="contact-email">Business email <span class="fine">(required)</span></label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
@@ -75,7 +75,7 @@
 </fieldset></form>
 </div>
 </div></section>
-<script>(function(){var p=new URLSearchParams(location.search).getAll("plan");if(p.length!==1||(p[0]!=="monthly"&&p[0]!=="annual"))return;var s=document.getElementById("contact-plan");s.value=p[0];})();</script>
+<script>(function(){var p=new URLSearchParams(location.search).getAll("plan");if(p.length!==1||p[0]!=="monthly")return;var s=document.getElementById("contact-plan");s.value=p[0];})();</script>
 <script>
 (function () {
   const form = document.getElementById('intake');
@@ -134,9 +134,7 @@
 <script src="site.js?v=mobile-menu-keyboard-1" defer></script>
 <script>(function(){try{var r=document.referrer?new URL(document.referrer).host:'';new Image().src='https://hermes.murrayshq.com/hit?s=ai-website-receptionist&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(r)}catch(e){}})();</script>
 <!-- voice-line: Lauren AI voice assistant (ElevenLabs) -->
-<style>@media (max-width:760px){.sticky-cta.show,.sticky-cta:focus{right:84px}}</style>
 <elevenlabs-convai agent-id="agent_0001m9dec6c2fbb9p34qcwrhm9e6" dynamic-variables='{"site": "OneMode Website Assistant (AI website receptionist) site"}'></elevenlabs-convai>
-<script src="voice-line.js?v=6" defer></script>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.31.1" async type="text/javascript"></script>
+<script src="voice-line.js?v=7" defer></script>
 </body>
 </html>

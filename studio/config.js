@@ -22,7 +22,7 @@ const defaults = {
     {label:'What areas do you serve?',icon:'pin',action:'areas'},
     {label:'Request a callback',icon:'phone',action:'callback'}
   ],
-  capture:true, askTown:false, askTime:false, endpoint:''
+  capture:true, askTown:false, askTime:false, endpoint:'', oneModeId:'', oneModeName:''
 };
 function newAssistant(name) {
   return {...structuredClone(defaults),business:name,title:name,faqs:[],services:'',hours:'',areas:'',phone:'',pricing:'',capture:false};
@@ -31,6 +31,7 @@ function newAssistant(name) {
 function readConfig(raw) {
   function assert(ok) { if (!ok) throw new Error('Invalid Website Assistant settings. Choose a JSON backup from this editor.'); }
   assert(raw && typeof raw === 'object');
+  raw = {oneModeId:'',oneModeName:'',...raw};
   const config = {};
   const string = (s,max) => typeof s === 'string' && s.length <= max;
   for (const [key,example] of Object.entries(defaults)) {
@@ -56,7 +57,7 @@ function readConfig(raw) {
 }
 function widgetScript(config) {
   const data = JSON.stringify(config).replaceAll('<','\\u003c');
-  const runtime = [avatarSvg, icon, assistantReply, validEndpoint, callbackForm, mountAssistant].join('\n');
+  const runtime = [avatarSvg, icon, assistantReply, validEndpoint, oneModeTarget, callbackForm, mountAssistant].join('\n');
   return `/* OneMode Website Assistant */
 (() => {
   'use strict';

@@ -10,7 +10,8 @@ const panels = {
   prompts:['bolt','Quick replies','Give visitors shortcuts to common questions and requests.'],
   business:['building','Business info','Use the exact wording you want visitors to see.'],
   faqs:['book','Knowledge base','Teach your assistant how to answer specific questions.'],
-  capture:['leads','Lead capture','Collect details for callback requests.']
+  capture:['leads','Lead capture','Collect details for callback requests.'],
+  onemode:['card','OneMode & billing','Connect your lead inbox and manage your OneMode plan.']
 };
 const editor = $('#editor'), dialog = $('dialog');
 let section = 'appearance', selected = 0, profiles = [structuredClone(defaults)];
@@ -187,17 +188,78 @@ function faqs(c) {
 function capture(c) {
   return `<div class="group">
     ${toggle('capture','Accept callback requests','Show a form when visitors ask to be called.')}
-    ${c.capture ? `${note('Preview requests stay in this tab. Installed widgets need a delivery endpoint to accept requests.')}
+    ${c.capture ? `${note('Preview requests stay in this tab. Only the installed widget can send a callback request.')}
     ${btn('test-form','phone','Preview callback form','outline')}`:note('Callback shortcuts are hidden. Visitors can still ask for your public phone number.')}
     </div>${c.capture?`<div class="group">
       <div><div class="label">Form fields</div><small>Name, phone, job description and urgency are required. Live forms also ask for permission to contact the visitor.</small></div>
       ${toggle('askTown','Ask for town')+toggle('askTime','Ask for preferred callback time')}
     </div>
+    ${c.oneModeId ? `<div class="group">${destination(c)}${btn('goto','next','Manage OneMode connection','outline','onemode')}</div>` : `<div class="group">
+      <div><div class="label">Send leads to OneMode</div><small>Connect your business inbox, or use a custom endpoint below.</small></div>
+      ${btn('connect','leads','Connect OneMode','outline')}
+    </div>
     <div class="group">
       ${field('endpoint','Delivery endpoint',{type:'url',limit:500,placeholder:'https://example.com/api/callbacks',hint:'Use a public HTTPS address that accepts JSON. Never enter secret keys or tokens.'})}
       <small id="url-status"></small>
       <details><summary>How to connect your endpoint</summary><p>Allow a POST request from the site where the widget runs, including the Content-Type header. Validate each request, limit spam and return a successful HTTP status with <code>{"ok":true}</code> only after saving the lead.</p><p>JSON fields include name, phone, job, urgency, consent and, if provided, town and time. No chat transcript is sent.</p></details>
-    </div>`:''}`;
+    </div>`}`:''}`;
+}
+function destination(c) {
+  return `<div><div class="label">${esc(c.oneModeName)}</div>
+    <small>OneMode business ID · ${esc(c.oneModeId)}</small></div>
+    ${note(c.capture?'After installation, visitors can submit callback requests directly to this business. Preview requests stay local.':'Lead capture is off. Turn it on to send callback requests.') }`;
+}
+function onemode(c) {
+  return `<div class="group">
+    <div class="label">Lead inbox</div>
+    ${c.oneModeId ? destination(c)+btn('disconnect','close','Disconnect inbox','outline') :
+      `<p>Use your public OneMode business ID to route callback requests to the right team.</p>
+      ${btn('connect','leads','Connect OneMode','outline')}`}
+    ${btn('goto','next','Edit callback form','plain','capture')}
+  </div>
+  <div class="group">
+    <div><div class="label">OneMode Pro</div><div class="plan-rate">$299 <span>USD / month</span></div>
+    <p>Website Assistant is included in Pro. If you’re already on Pro, you don’t need a second subscription.</p></div>
+    <a class="primary plan-link" href="https://yesonemode.com/start?plan=pro" target="_blank" rel="noopener noreferrer">Set up OneMode Pro ${icon('next',16)}</a>
+    <small>Setup starts a request. No payment is taken here. Review and approve your plan before checkout.</small>
+  </div>
+  <div class="group">
+    <div class="label">Already have OneMode?</div>
+    <p>Sign in as the account owner and open Account → Billing. Choose Pro to start checkout or manage an existing subscription and payment method.</p>
+    <a class="outline plan-link" href="https://onemode.app/?tab=account&amp;section=billing" target="_blank" rel="noopener noreferrer">Open OneMode billing ${icon('next',16)}</a>
+    <small>Use your usual business sign-in if your organization has its own OneMode address. This editor never collects payment details.</small>
+  </div>`;
+}
+function connectInbox() {
+  modal('Connect OneMode',`<p>Find the public business ID in the <code>data-tenant-id</code> attribute of your OneMode chat embed.</p>
+    ${field('workspace','OneMode business ID',{limit:36,required:true,value:'',hint:'Only this ID is sent to OneMode for lookup. Do not enter an API key.'})}`,'Check business',async ({workspace})=>{
+    const id = workspace.toLowerCase();
+    const target = oneModeTarget(id);
+    if (!target) return formError('Enter the 36-character business ID, including hyphens.');
+    const submit = dialog.querySelector('[type=submit]');
+    submit.disabled = true;
+    submit.textContent = 'Checking…';
+    try {
+      const response = await fetch(target.config,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000)});
+      const details = response.ok && await response.json();
+      const name = details?.company_name;
+      if (!dialog.open || !submit.isConnected) return;
+      if (typeof name !== 'string' || !name.trim() || name === 'Chat with us') throw Error();
+      modal('Confirm lead inbox',`<div><div class="label">${esc(name)}</div><small>${esc(id)}</small></div>
+        <p>Connecting enables callbacks and replaces any custom delivery URL for this assistant. It does not change your subscription.</p>
+        <label class="agree"><input type="checkbox" required>I confirm this is the intended business for these leads.</label>`,'Connect inbox',()=>{
+        change({oneModeId:id,oneModeName:name.slice(0,140),endpoint:'',capture:true});
+        dialog.close();
+        preview.reset();
+        announce('Inbox selected. Install the updated widget to apply it.');
+      });
+    } catch {
+      if (!dialog.open || !submit.isConnected) return;
+      submit.disabled=false;
+      submit.textContent='Check business';
+      formError('Could not verify this business. Check the ID and your connection, then retry.');
+    }
+  });
 }
 function endpointStatus() {
   if (!$('#url-status')) return;
@@ -208,7 +270,7 @@ function render() {
   const [,title,desc] = panels[section];
   const scroll = editor.scrollTop;
   editor.innerHTML = `<div class="editor-inner"><h1>${title}</h1><p class="desc">${desc}</p>
-    ${({appearance,messages,prompts,business,faqs,capture})[section](current())}</div>`;
+    ${({appearance,messages,prompts,business,faqs,capture,onemode})[section](current())}</div>`;
   endpointStatus();
   editor.scrollTop = scroll;
   $$('nav button').forEach(button => button.setAttribute('aria-current',button.dataset.page===section?'page':'false'));
@@ -324,17 +386,18 @@ function install() {
       ${btn('goto','next','Open '+panels[destination][1],'primary',destination)}`);
     return;
   }
-  const include = c.capture && validEndpoint(c.endpoint);
+  const connected = !!oneModeTarget(c.oneModeId) && !!c.oneModeName;
+  const include = c.capture && (connected || (!c.oneModeId && validEndpoint(c.endpoint)));
   modal('Install widget',`<p>Copy one script into your website, just before <code>&lt;/body&gt;</code>. Replace it whenever you change settings here.</p>
     ${!c.capture ? note('Chat only. Callback requests are turned off.') : include ?
-      note('Callbacks will go to '+esc(c.endpoint)+'. Verify this destination before installing. It is visible in the widget code.') :
+      note('Callbacks will go to '+(connected?'OneMode · '+esc(c.oneModeName)+' ('+esc(c.oneModeId)+')':esc(c.endpoint))+'. Verify this destination before installing. It is visible in the widget code.') :
       note('This export includes chat only. To accept callbacks, add a valid HTTPS destination in Lead capture.')}
     ${c.capture ? btn('goto','leads','Review lead capture','plain','capture'):''}
     ${c.business === defaults.business || c.phone === defaults.phone
       ? '<p class="sample">Sample business details are still present. Replace them before using this widget on a real site.</p>' : ''}
     <label class="agree"><input type="checkbox" required> <span>I’ve reviewed the replies and have permission to install this widget on my site.</span></label>
     <small>All widget settings are public. Test on a staging page before adding it to your live site.</small>`,'Get widget code',()=>{
-    const prepared = {...c,capture:include,endpoint:include?c.endpoint:''};
+    const prepared = {...c,capture:include,endpoint:include&&!connected?c.endpoint:'',oneModeId:include&&connected?c.oneModeId:'',oneModeName:include&&connected?c.oneModeName:''};
     const script = widgetScript(prepared);
     const snippet = '<script>\n'+script+'\n</script>';
     modal('Your widget code',`<p>Paste the complete snippet before <code>&lt;/body&gt;</code> on each page where you want chat.</p>
@@ -367,6 +430,11 @@ function help() {
 function handleAction(name,id) {
   const index = Number(id);
   switch(name) {
+    case 'connect':connectInbox();break;
+    case 'disconnect':
+      change({oneModeId:'',oneModeName:''});
+      announce('Disconnected locally. Replace the installed code to update your site.');
+      break;
     case 'avatars':
       modal('Choose an avatar',`<div class="avatar-grid">${avatars.map(a=>`<button type="button" data-action="avatar" data-id="${a}" aria-label="${a}" aria-pressed="${a===current().avatar&&!current().photo}">${avatarSvg(a)}</button>`).join('')}</div>
         ${btn('upload','upload','Upload an image','outline')}<small>JPG, PNG or WebP, up to 5 MB. Images are cropped to a square.</small>`);
@@ -378,7 +446,7 @@ function handleAction(name,id) {
     case 'duplicate': {
       const original = name==='new'?null:profiles[index];
       modal(original?'Duplicate assistant':'New assistant',field('business','Business name',{limit:60,required:true,value:original ? (original.business.slice(0,53)+' copy') : ''}), 'Create',({business})=>{
-        const copy = original?{...structuredClone(original),business,endpoint:''}:newAssistant(business);
+        const copy = original?{...structuredClone(original),business,endpoint:'',oneModeId:'',oneModeName:''}:newAssistant(business);
         if (original && original.title===original.business) copy.title = business;
         profiles.push(copy);
         selectProfile(profiles.length-1);
@@ -511,9 +579,11 @@ $('#backup').onchange=async function(){
     if(file.size>1000000) throw Error();
     const data=JSON.parse(await file.text());
     if(data.version!==1) throw Error();
-    profiles.push(readConfig(data.assistant));
+    const restored=readConfig(data.assistant);
+    const reconnect=!!restored.oneModeId;
+    profiles.push({...restored,oneModeId:'',oneModeName:''});
     selectProfile(profiles.length-1);
-    announce('Imported as a new assistant');
+    announce(reconnect?'Imported. Reconnect your OneMode inbox before installing.':'Imported as a new assistant');
   } catch {formError('Choose a valid JSON backup exported by Website Assistant.');}
 };
 $('#photo').onchange=async function(){

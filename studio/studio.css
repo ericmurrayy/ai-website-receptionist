@@ -256,3 +256,10 @@ dialog::backdrop{background:#192c4259;backdrop-filter:blur(2px)}
   .item-tools{flex-wrap:wrap;max-width:65px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.plan-rate{margin:6px 0 12px;font-size:29px;font-weight:690;letter-spacing:-1px}
+.plan-rate span{font-size:13px;font-weight:480;color:var(--muted);letter-spacing:0}
+.plan-link{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;border-radius:8px;text-decoration:none;font-weight:580}
+.plan-link:focus-visible{outline:3px solid #13a89555;outline-offset:3px}
+.group small{overflow-wrap:anywhere}
+@media(max-height:740px){nav{padding-bottom:18px}nav h2{margin-block:20px 8px}}

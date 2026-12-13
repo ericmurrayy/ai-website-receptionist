@@ -2,6 +2,7 @@
 /* Small line icons shared by the editor and the standalone chat widget. */
 function icon(name, size = 20) {
   const paths = {
+    card:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM2 9h20M6 15h4',
     settings:'M4 7h5m4 0h7M4 17h9m4 0h3 M9 4v6m8 4v6',
     palette:'M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4 10 9c0 3-2 4.5-4.6 4.5H15a2.4 2.4 0 0 0-2.1 3.6A1.94 1.94 0 0 1 12 22Z M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01',
     messages:'M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-4 4v-4ZM6 8h8m-8 4h5',

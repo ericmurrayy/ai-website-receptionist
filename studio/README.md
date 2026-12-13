@@ -19,9 +19,17 @@ Select **Install widget** after you have reviewed the content and have permissio
 
 The snippet contains a snapshot. To update a site, export again and replace its existing snippet or JavaScript file. All included configuration is visible to visitors. Keep private notes, passwords, API keys and secret webhook tokens out of it. A site's content security policy must permit the chosen script, embedded styles and any configured callback destination.
 
-### Callback delivery
+### OneMode leads and billing
 
-The exported widget works as a question-and-answer widget by default. To accept leads, enable **Lead capture** and supply a public HTTPS endpoint under your control. The editor checks URL format only. URLs with credentials, query strings or fragments are rejected. Duplicating an assistant clears the destination.
+In **OneMode & billing**, select **Connect OneMode**. Paste the public business ID from the `data-tenant-id` attribute of your OneMode widget. Only the ID goes to OneMode during lookup. Check the business name and confirm the destination. Change the exported code on your site to apply the connection. Reconnect after importing or duplicating an assistant.
+
+OneMode requires a US number and accepts up to 300 characters of job, urgency, town and callback details combined. A new request must return a lead ID. If the phone number matches an existing request, visitors are told the new details were not saved. Preview entries are never submitted.
+
+The [Pro setup page](https://yesonemode.com/start?plan=pro) starts a setup request. The assistant is included in the monthly Pro subscription. Existing account owners can [open OneMode billing](https://onemode.app/?tab=account&section=billing) to review their plan, start checkout or manage payment methods. The editor does not handle card information or create a separate subscription.
+
+### Custom callback delivery
+
+The exported widget works as a question-and-answer widget by default. To use a custom receiver instead of OneMode, enable **Lead capture** and supply a public HTTPS endpoint under your control. The editor checks URL format only. URLs with credentials, query strings or fragments are rejected. Duplicating an assistant clears the destination.
 
 The widget submits JSON only when a visitor explicitly consents and submits the form. It never submits the chat transcript. An example payload is shown below.
 

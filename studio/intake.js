@@ -4,12 +4,21 @@ function validEndpoint(value) {
   if (!/^https:\/\/[^/]/i.test(endpoint) || /[\s\\?#]/.test(endpoint)) return false;
   try {
     const url = new URL(endpoint);
-    return url.protocol === 'https:' && !url.username && !url.password;
+    return url.protocol === 'https:' && !url.username && !url.password &&
+      !/^\/api\/chat\/widget\/lead\/?$/i.test(url.pathname);
   } catch { return false; }
+}
+
+function oneModeTarget(id, origin = 'https://onemode.app') {
+  if (typeof id !== 'string' || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)) return null;
+  if (!['https://onemode.app','https://murrayshq.com'].includes(origin)) return null;
+  const base = origin + '/api/chat/widget/';
+  return { config:base+'config?tenant_id='+id, lead:base+'lead' };
 }
 
 // The editor embeds this function in the widget. No storage or page dependencies.
 function callbackForm(config, preview, finish) {
+  const target = oneModeTarget(config.oneModeId,config.oneModeOrigin);
   function element(tag, text = '') {
     const node = document.createElement(tag);
     node.textContent = text;
@@ -55,7 +64,7 @@ function callbackForm(config, preview, finish) {
     checkbox.type = 'checkbox';
     checkbox.required = true;
     checkbox.name = 'consent';
-    consent.append(checkbox, `I agree to share these details with ${business} for a callback.`);
+    consent.append(checkbox, `I agree to share these details with ${business}${target?' through OneMode':''} for a callback.`);
     form.append(consent);
   }
   const error = element('p');
@@ -87,11 +96,23 @@ function callbackForm(config, preview, finish) {
     const number = phone.value.trim();
     if (!/^\+?[\d ().-]+$/.test(number) || !/^\d{7,15}$/.test(number.replace(/\D/g, ''))) {
       phone.setCustomValidity('Enter a phone number with 7 to 15 digits.');
+    } else if (target && !/^1?\d{10}$/.test(number.replace(/\D/g,''))) {
+      phone.setCustomValidity('Enter a 10-digit US phone number, including the area code.');
     }
     if (!form.reportValidity()) return;
     const data = {};
     for (const [key, value] of new FormData(form)) {
       if (value.trim()) data[key] = key === 'consent' ? true : value.trim();
+    }
+    function problem(message) {
+      error.textContent = message;
+      error.hidden = false;
+      error.scrollIntoView({block:'nearest'});
+    }
+    const service = [data.job, data.urgency, data.town && 'Town: '+data.town, data.time && 'Call: '+data.time].filter(Boolean).join(' · ');
+    if (target && service.length>300) {
+      problem('Please shorten the job or callback details by '+(service.length-300)+' characters.');
+      return;
     }
     if (preview) {
       busy = true;
@@ -99,11 +120,7 @@ function callbackForm(config, preview, finish) {
       return;
     }
 
-    function problem(message) {
-      error.textContent = message;
-      error.hidden = false;
-    }
-    if (!validEndpoint(config.endpoint)) {
+    if (!target && (config.oneModeId || !validEndpoint(config.endpoint))) {
       problem('Callback requests are unavailable. Please contact the business directly.');
       return;
     }
@@ -114,12 +131,18 @@ function callbackForm(config, preview, finish) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
     try {
-      const response = await fetch(config.endpoint.trim(), {
+      const payload = target ? {tenant_id:config.oneModeId, name:data.name, phone:data.phone, service_needed:service, consent:true} : data;
+      const response = await fetch(target ? target.lead : config.endpoint.trim(), {
         method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data), signal: controller.signal
+        body: JSON.stringify(payload), signal: controller.signal
       });
-      if (!response.ok || (await response.json())?.ok !== true) throw new Error('Unconfirmed');
+      const result = response.ok ? await response.json() : null;
+      if (result?.ok !== true || (target && !result.lead_id)) throw new Error('Unconfirmed');
+      if (target && result.existing) {
+        finish('A request already exists for this phone number. Your new details were not saved. Please contact the team directly'+(config.phone?' at '+config.phone:'')+'.');
+        return;
+      }
     } catch {
       busy = false;
       for (const control of form.elements) control.disabled = false;

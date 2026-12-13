@@ -11,6 +11,15 @@
     document.addEventListener('DOMContentLoaded', function () {
       var w = document.querySelector('elevenlabs-convai'); if (w) w.remove();
     });
+  } else if (document.querySelector('elevenlabs-convai')) {
+    // Load the hosted client only when voice has actually been enabled.
+    var offset = document.createElement('style');
+    offset.textContent = '@media (max-width:760px){.sticky-cta.show,.sticky-cta:focus{right:84px}}';
+    document.head.appendChild(offset);
+    var client = document.createElement('script');
+    client.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.31.1';
+    client.async = true;
+    document.head.appendChild(client);
   }
 
   var ALIAS = 'e7f1c9f251ae96aecbb64f4760bb6290';

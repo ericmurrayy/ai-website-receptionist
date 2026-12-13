@@ -1,5 +1,5 @@
 // Both the preview and downloaded widget mount this same isolated view.
-function mountAssistant(host, initial, preview = false) {
+function mountAssistant(host, initial, preview = false, inlineReply = null) {
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `
     <style>
@@ -60,6 +60,9 @@ function mountAssistant(host, initial, preview = false) {
       .send{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--on)}
       footer{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:11px;padding:12px 0 14px}
       footer b{font-weight:640;letter-spacing:-.15px;display:flex;gap:3px;align-items:center}
+      footer a{color:inherit;text-decoration:none}footer a:hover{text-decoration:underline}
+      .bubble a{display:block;color:var(--action);font-weight:620;margin-top:8px}
+      .inline .launcher,.inline .minimize{display:none}
       .launcher{background:var(--brand);color:var(--on);box-shadow:0 5px 14px #123b472b;flex:none;
         width:56px;height:56px;border-radius:50%}
       .launcher:hover{transform:translateY(-2px)}
@@ -68,6 +71,7 @@ function mountAssistant(host, initial, preview = false) {
       .intake input,.intake select{border:1px solid var(--line);border-radius:6px;padding:8px;
         width:100%;min-width:0;font-size:14px;font-weight:400;background:var(--paper)}
       .intake .consent{display:flex;gap:7px;align-items:flex-start}.intake [type=checkbox]{width:auto;accent-color:var(--brand)}
+      .intake [type=checkbox]{flex:0 0 18px;height:18px;margin:0}
       .intake .actions{display:flex;justify-content:space-between;gap:6px}
       .intake button{padding:8px 10px;border-radius:7px;font-weight:600}
       .intake button[type=submit]{background:var(--brand);color:var(--on)}
@@ -94,7 +98,7 @@ function mountAssistant(host, initial, preview = false) {
       @keyframes open{from{opacity:0;transform:translateY(5px)}}
       @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
     </style>
-    <div class="widget${preview ? '' : ' live'}">
+    <div class="widget${inlineReply ? ' inline' : preview ? '' : ' live'}">
       <section class="window" id="conversation" role="region" aria-label="Website assistant" hidden>
         <header>
           <div class="avatar"></div>
@@ -110,7 +114,7 @@ function mountAssistant(host, initial, preview = false) {
           <input maxlength="500" aria-label="Message" required>
           <button class="send" aria-label="Send message">${icon('send',18)}</button>
         </form>
-        <footer>Powered by <b>${icon('chat',14)}OneMode</b></footer>
+        <footer>Powered by <a href="https://yesonemode.com/" target="_blank" rel="noopener noreferrer"><b>${icon('chat',14)}OneMode</b></a></footer>
       </section>
       <button class="launcher" aria-controls="conversation"></button>
     </div>`;
@@ -128,7 +132,7 @@ function mountAssistant(host, initial, preview = false) {
   launcher.onclick = () => show(panel.hidden);
   $('.minimize').onclick = () => show(false);
   $('.again').onclick = () => { reset(); input.focus({preventScroll:true}); };
-  shell.onkeydown = e => { if (e.key === 'Escape') show(false); };
+  shell.onkeydown = e => { if (!inlineReply && e.key === 'Escape') show(false); };
 
   function avatar(node) {
     if (!config.photo) node.innerHTML = avatarSvg(config.avatar);
@@ -139,7 +143,7 @@ function mountAssistant(host, initial, preview = false) {
       node.replaceChildren(img);
     }
   }
-  function bubble(text, user = false) {
+  function bubble(text, user = false, links = []) {
     const wrap = document.createElement('div');
     wrap.className = user ? 'bubble user' : 'row';
     if (user) wrap.textContent = text;
@@ -149,6 +153,12 @@ function mountAssistant(host, initial, preview = false) {
       avatar(face);
       message.className = 'bubble';
       message.textContent = text;
+      for (const [label,url] of links) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.textContent = label;
+        message.append(link);
+      }
       wrap.append(face,message);
     }
     log.append(wrap);
@@ -159,7 +169,8 @@ function mountAssistant(host, initial, preview = false) {
     replies.hidden = true;
     $('.again').hidden = false;
     bubble(text, true);
-    const reply = action === 'callback' ? assistantReply(config,'Request a callback')
+    const reply = inlineReply ? inlineReply(config,text,action)
+      : action === 'callback' ? assistantReply(config,'Request a callback')
       : action && ['services','areas','hours','pricing'].includes(action)
         ? { text: config[action].trim() || config.fallback } : assistantReply(config,text);
     input.value = '';
@@ -179,7 +190,7 @@ function mountAssistant(host, initial, preview = false) {
       log.scrollTop = form.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 10;
       form.querySelector('input').focus({preventScroll:true});
     } else {
-      bubble(reply.text);
+      bubble(reply.text,false,reply.links);
       input.focus({preventScroll:true});
     }
   }
