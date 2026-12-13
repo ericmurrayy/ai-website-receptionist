@@ -1,3 +1,13 @@
+// Use only the public page entered by the owner. An inbox ID does not identify a booking site.
+function bookingDestination(value) {
+  if (typeof value !== 'string' || value.length > 500 || !validEndpoint(value)) return '';
+  const address = value.trim();
+  if (/[\x00-\x1f\x7f]|^https:\/\/[^/]*@|%(?:0[ad]|00)/i.test(address)) return '';
+  const url = new URL(address);
+  const domain = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+  if (url.port || !domain.test(url.hostname) || /\.(?:localhost|local|internal|lan|home|arpa)$/.test(url.hostname)) return '';
+  return url.href.length <= 500 ? url.href : '';
+}
 // Both the preview and downloaded widget mount this same isolated view.
 function mountAssistant(host, initial, preview = false, inlineReply = null) {
   const root = host.attachShadow({ mode: 'open' });
@@ -52,6 +62,11 @@ function mountAssistant(host, initial, preview = false, inlineReply = null) {
         color:var(--action);background:color-mix(in srgb,var(--action) 3%,var(--paper));font-weight:550;line-height:1.4;
         padding:9px 14px;min-height:38px;font-size:13px;max-width:100%;text-align:left;overflow-wrap:anywhere}
       .replies button:hover{background:color-mix(in srgb,var(--action) 11%,var(--paper))}
+      a.book,.bubble a.book{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        min-height:44px;max-width:100%;padding:10px 15px;border-radius:22px;font-size:14px;font-weight:650;
+        line-height:1.4;overflow-wrap:anywhere;text-decoration:none;background:var(--brand);color:var(--on)}
+      a.book:hover{text-decoration:underline}
+      a.book:focus-visible{outline:2px solid var(--action);outline-offset:3px}
       .composer{display:flex;flex:none;margin:12px 18px 0;align-items:center;gap:7px;padding:7px 8px 7px 14px;border:1px solid var(--line);
         border-radius:clamp(7px,var(--radius),14px);box-shadow:0 2px 5px #162b4106}
       .composer:focus-within{border-color:var(--action)}
@@ -121,7 +136,7 @@ function mountAssistant(host, initial, preview = false, inlineReply = null) {
   const $ = selector => root.querySelector(selector);
   const shell = $('.widget'), panel = $('.window'), log = $('.log'), replies = $('.replies');
   const launcher = $('.launcher'), input = $('.composer input'), dark = matchMedia('(prefers-color-scheme: dark)');
-  let config = initial;
+  let config = initial, bookingPage = '';
   function show(open, focus = true) {
     panel.hidden = !open;
     launcher.setAttribute('aria-expanded', String(open));
@@ -143,6 +158,14 @@ function mountAssistant(host, initial, preview = false, inlineReply = null) {
       node.replaceChildren(img);
     }
   }
+  function bookingLink() {
+    const link = document.createElement('a');
+    link.href = bookingPage;
+    link.className = 'book';
+    link.rel = 'noopener noreferrer';
+    if (preview) link.target = '_blank';
+    return link;
+  }
   function bubble(text, user = false, links = []) {
     const wrap = document.createElement('div');
     wrap.className = user ? 'bubble user' : 'row';
@@ -154,7 +177,7 @@ function mountAssistant(host, initial, preview = false, inlineReply = null) {
       message.className = 'bubble';
       message.textContent = text;
       for (const [label,url] of links) {
-        const link = document.createElement('a');
+        const link = bookingPage && url === bookingPage ? bookingLink() : document.createElement('a');
         link.href = url;
         link.textContent = label;
         message.append(link);
@@ -172,7 +195,7 @@ function mountAssistant(host, initial, preview = false, inlineReply = null) {
     const reply = inlineReply ? inlineReply(config,text,action)
       : action === 'callback' ? assistantReply(config,'Request a callback')
       : action && ['services','areas','hours','pricing'].includes(action)
-        ? { text: config[action].trim() || config.fallback } : assistantReply(config,text);
+        ? { text: config[action].trim() || config.fallback } : assistantReply(config,text,bookingPage);
     input.value = '';
     if (reply.callback) {
       $('.composer').hidden = true;
@@ -198,6 +221,9 @@ function mountAssistant(host, initial, preview = false, inlineReply = null) {
 
   function update(next) {
     const restartForm = !next.capture || next.askTown !== config.askTown || next.askTime !== config.askTime;
+    const nextPage = bookingDestination(next.bookingUrl);
+    if (nextPage !== bookingPage && $('.bubble .book')) reset();
+    bookingPage = nextPage;
     config = next;
     const night = config.theme === 'dark' || (config.theme === 'auto' && dark.matches);
     shell.classList.toggle('dark',night);
@@ -219,10 +245,12 @@ function mountAssistant(host, initial, preview = false, inlineReply = null) {
     replies.replaceChildren();
     for (const item of config.prompts) {
       if (!item.label.trim() || (item.action === 'callback' && !config.capture)) continue;
-      const button = document.createElement('button');
+      const book = item.action === 'book';
+      if (book && !bookingPage) continue;
+      const button = book ? bookingLink() : document.createElement('button');
       button.innerHTML = icon(item.icon,16);
       button.append(document.createTextNode(item.label));
-      button.onclick = () => send(item.label, item.action);
+      if (!book) button.onclick = () => send(item.label, item.action);
       replies.append(button);
     }
     if (panel.hidden) show(false,false);

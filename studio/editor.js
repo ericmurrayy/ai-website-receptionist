@@ -158,9 +158,10 @@ function messages(c) {
   </div>`;
 }
 function prompts(c) {
+  const hidden = action => (action==='callback' && !c.capture) || (action==='book' && !bookingDestination(c.bookingUrl));
   return `<div class="group"><div class="items">${c.prompts.map((p,i)=>`<div class="item">
     <span class="symbol">${icon(p.icon,19)}</span>
-    <button class="item-title" data-action="prompt" data-id="${i}">${esc(p.label)}<small>${actions[p.action]}${p.action==='callback'&&!c.capture?' · Hidden':''}</small></button>
+    <button class="item-title" data-action="prompt" data-id="${i}">${esc(p.label)}<small>${actions[p.action]}${hidden(p.action)?' · Hidden':''}</small></button>
     <div class="item-tools">${mini('earlier','up','Move up',i,i===0)}${mini('later','down','Move down',i,i===c.prompts.length-1)}${mini('prompt','pencil','Edit reply',i)}</div>
     </div>`).join('')||'<p>No quick replies yet.</p>'}</div>
     ${c.prompts.length<6 ? btn('prompt','plus','Add quick reply','outline') : '<small>Up to six quick replies.</small>'}
@@ -171,6 +172,7 @@ function business() {
   return `<div class="group">
     ${field('business','Business name',{limit:60,hint:'Used in the welcome message and workspace menu.'})}
     ${field('phone','Public phone number',{type:'tel',limit:40})}
+    ${field('bookingUrl','Booking page (optional)',{type:'url',limit:500,placeholder:'https://example.com/book',hint:'Use your public HTTPS booking page. Leave blank to hide booking links. <span id="booking-status" role="status"></span>'})}
     ${field('services','Services',{rows:3,limit:1000,placeholder:'What work do you do?'})}
     ${field('areas','Service area',{rows:3,limit:650,placeholder:'Which towns or neighborhoods do you serve?'})}
     ${field('hours','Business hours',{rows:3,limit:650,placeholder:'When is your team available?'})}
@@ -268,6 +270,15 @@ function connectInbox() {
     }
   });
 }
+function bookingStatus() {
+  const input = editor.querySelector('[name=bookingUrl]');
+  if (!input) return;
+  const active = bookingDestination(input.value);
+  input.setAttribute('aria-invalid',String(!!input.value && !active));
+  $('#booking-status').textContent = !input.value ? '' : active
+    ? 'Visitors can ask to book. Review the link in Quick replies.'
+    : 'Link hidden. Use a public domain without credentials, query strings or fragments.';
+}
 function endpointStatus() {
   if (!$('#url-status')) return;
   const val = current().endpoint;
@@ -279,6 +290,7 @@ function render() {
   editor.innerHTML = `<div class="editor-inner"><h1>${title}</h1><p class="desc">${desc}</p>
     ${({appearance,messages,prompts,business,faqs,capture,onemode})[section](current())}</div>`;
   endpointStatus();
+  bookingStatus();
   editor.scrollTop = scroll;
   $$('nav button').forEach(button => button.setAttribute('aria-current',button.dataset.page===section?'page':'false'));
 }
@@ -347,7 +359,7 @@ function editItem(isFAQ,index) {
     field('keywords','Also match these phrases',{limit:350,value:row.keywords,placeholder:'rates, cost, hourly fee',hint:'Optional. Separate phrases with commas.'}) :
     field('label','Button text',{limit:65,value:row.label,required:true}) +
     dropdown('Reply with','action',actions) + dropdown('Icon','icon',symbols) +
-    note('“Ask this question” sends the button text through your FAQ and business info. The callback form is hidden when lead capture is off.');
+    note('“Ask this question” uses your FAQ and business info. Booking links need a page in Business info. The callback form requires lead capture.');
   modal((add?'Add ':'Edit ')+(isFAQ?'answer':'quick reply'),body+(add?'':btn('delete-item','trash','Remove','danger')), 'Save', values=>{
     if (isFAQ && !normalizedQuestion(values.question)) {
       formError('Include a word or number in the question.');
@@ -371,10 +383,10 @@ function editItem(isFAQ,index) {
   };
 }
 function backup() {
-  modal('Import & export',`<p>Save a copy of the current assistant, including its avatar, replies and public delivery URL.</p>
+  modal('Import & export',`<p>Save a copy of the current assistant, including its avatar, replies and public booking and callback URLs.</p>
     ${btn('save-file','download','Download settings (.json)','outline')}
     ${btn('import','upload','Import settings','outline')}
-    <small>Imports open as a new assistant. Conversations and callback entries are never included.</small>
+    <small>Imports open as a new assistant. Add the booking page again in Business info. Conversations and callback entries are never included.</small>
     ${btn('restore','reset','Restore sample settings','plain')}`);
 }
 function download(name,text,type) {
@@ -395,10 +407,13 @@ function install() {
   }
   const connected = !!oneModeTarget(c.oneModeId) && !!c.oneModeName;
   const include = c.capture && (connected || (!c.oneModeId && validEndpoint(c.endpoint)));
+  const bookingPage = bookingDestination(c.bookingUrl);
   modal('Install widget',`<p>Copy one script into your website, just before <code>&lt;/body&gt;</code>. Replace it whenever you change settings here.</p>
-    ${!c.capture ? note('Chat only. Callback requests are turned off.') : include ?
+    ${bookingPage ? note('Booking links open '+esc(bookingPage)+'. Check that this is your public booking page.') :
+      c.bookingUrl ? note('Booking links are hidden. Check the booking page in Business info.') : ''}
+    ${!c.capture ? note('Callback requests are turned off.') : include ?
       note('Callbacks will go to '+(connected?'OneMode · '+esc(c.oneModeName)+' ('+esc(c.oneModeId)+')':esc(c.endpoint))+'. Verify this destination before installing. It is visible in the widget code.') :
-      note('This export includes chat only. To accept callbacks, add a valid HTTPS destination in Lead capture.')}
+      note('To accept callbacks, add a valid HTTPS destination in Lead capture.')}
     ${c.capture ? btn('goto','leads','Review lead capture','plain','capture'):''}
     ${c.business === defaults.business || c.phone === defaults.phone
       ? '<p class="sample">Sample business details are still present. Replace them before using this widget on a real site.</p>' : ''}
@@ -453,7 +468,7 @@ function handleAction(name,id) {
     case 'duplicate': {
       const original = name==='new'?null:profiles[index];
       modal(original?'Duplicate assistant':'New assistant',field('business','Business name',{limit:60,required:true,value:original ? (original.business.slice(0,53)+' copy') : ''}), 'Create',({business})=>{
-        const copy = original?{...structuredClone(original),business,endpoint:'',oneModeId:'',oneModeName:''}:newAssistant(business);
+        const copy = original?{...structuredClone(original),business,endpoint:'',oneModeId:'',oneModeName:'',bookingUrl:''}:newAssistant(business);
         if (original && original.title===original.business) copy.title = business;
         profiles.push(copy);
         selectProfile(profiles.length-1);
@@ -479,7 +494,7 @@ function handleAction(name,id) {
     case 'show-greeting':preview.reset();tab(true);break;
     case 'test-form':preview.reset();tab(true);preview.callback();break;
     case 'backup':backup();break;
-    case 'save-file':download('assistant-settings.json',JSON.stringify({version:1,assistant:current()},null,2),'application/json');break;
+    case 'save-file':download('assistant-settings.json',JSON.stringify({version:1,assistant:exportConfig(current())},null,2),'application/json');break;
     case 'import':$('#backup').click();break;
     case 'restore':modal('Restore the sample?',`<p>Replace this assistant with the example settings. You can undo this change.</p>`,'Restore',()=>{change(structuredClone(defaults));preview.reset();dialog.close();});break;
     case 'help':help();break;
@@ -574,6 +589,7 @@ editor.addEventListener('input',e=>{
   if (name==='business' && current().title===current().business) patch.title=value.slice(0,48);
   change(patch,name==='capture',type==='checkbox'?'':name);
   if(name==='endpoint') endpointStatus();
+  if(name==='bookingUrl') bookingStatus();
 });
 editor.addEventListener('focusout',e=>{
   if(e.target.id==='hex') {e.target.value=current().color;e.target.removeAttribute('aria-invalid');}
@@ -588,9 +604,10 @@ $('#backup').onchange=async function(){
     if(data.version!==1) throw Error();
     const restored=readConfig(data.assistant);
     const reconnect=!!restored.oneModeId;
-    profiles.push({...restored,oneModeId:'',oneModeName:''});
+    profiles.push({...restored,oneModeId:'',oneModeName:'',bookingUrl:''});
     selectProfile(profiles.length-1);
-    announce(reconnect?'Imported. Reconnect your OneMode inbox before installing.':'Imported as a new assistant');
+    announce(reconnect?'Imported. Reconnect your OneMode inbox before installing.':
+      restored.bookingUrl || restored.prompts.some(p=>p.action==='book') ? 'Imported. Add your booking page in Business info.' : 'Imported as a new assistant');
   } catch {formError('Choose a valid JSON backup exported by Website Assistant.');}
 };
 $('#photo').onchange=async function(){

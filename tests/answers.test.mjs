@@ -82,6 +82,31 @@ test('only affirmative callback requests open a form, with capture enabled', () 
   assert.equal(reply({ ...sample, pricing: '' }, 'How much?').text, sample.fallback);
 });
 
+test('booking uses only the selected page for new appointments and preserves higher-priority replies', () => {
+  const page = 'https://example.test/book';
+  for (const text of ['Can I book a visit tomorrow?', 'Are you available?', 'Show me available times', 'Schedule an appointment']) {
+    const answer = reply(sample, text, page);
+    assert.equal(answer.links[0][1], page);
+    assert.equal(answer.callback, undefined);
+    assert.equal(reply(sample, text).links, undefined);
+  }
+  for (const text of ['Change my booking', 'Cancel my appointment', 'Reschedule', 'Check my appointment']) {
+    const answer = reply(sample, text, page);
+    assert.equal(answer.links, undefined);
+    assert.match(answer.text, /555-0117/);
+  }
+  assert.match(reply(sample, 'Book an emergency visit', page).text, /can’t dispatch/);
+  assert.match(reply(sample, 'Are you human? I want to book', page).text, /scripted AI/);
+  assert.equal(reply(sample, 'Schedule a callback', page).callback, true);
+  assert.equal(reply(sample, 'Call me to schedule', page).callback, true);
+  assert.equal(reply({ ...sample, capture: false }, 'Book a callback', page).callback, undefined);
+  for (const text of ['Do not call me to schedule', 'I don’t want to book', 'How does a callback work?']) {
+    const answer = reply(sample, text, page);
+    assert.equal(answer.links, undefined);
+    assert.equal(answer.callback, undefined);
+  }
+});
+
 test('unanswered questions and blank configuration never invent facts', () => {
   for (const text of ['', 'Who won the game?', 'Do you offer a lifetime warranty?', 'What is my order number?']) {
     assert.equal(reply(sample, text).text, sample.fallback);

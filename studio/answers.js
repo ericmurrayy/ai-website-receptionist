@@ -1,6 +1,6 @@
 // The studio serializes this same function into the standalone widget.
-// Return plain text only. The widget decides how to present a callback form.
-function assistantReply(config, text) {
+// The widget supplies a validated booking page independently of chat and FAQ text.
+function assistantReply(config, text, bookingPage = '') {
   const clean = value => typeof value === 'string' ? value.trim() : '';
   const normalize = value => clean(value).toLowerCase()
     .replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -28,9 +28,20 @@ function assistantReply(config, text) {
   }
 
   // Only affirmative requests open the form. Asking about a callback is distinct.
-  const wantsCall = /^(?:(?:can|could|will|would) (?:you|someone|somebody) )?(?:please )?call me(?: back)?(?: (?:later|today|tonight|tomorrow|please))*$/.test(question)
+  const wantsCall = /^(?:(?:can|could|will|would) (?:you|someone|somebody) )?(?:please )?call me(?: back)?\b/.test(question)
+    || /^(?:(?:can|could|may|would) (?:i|you|we) )?(?:please )?(request|book|schedule) (?:a )?call ?back\b/.test(question)
     || /^(?:(?:can|could|may) i (?:get|request) |i (?:want|need|would like) |id like |(?:please )?(?:request|get|schedule) )?(?:a )?call ?back(?: (?:later|today|tonight|tomorrow|please))*$/.test(question);
   if (wantsCall) return callback();
+
+  // A new booking cannot change an existing appointment or arrange a callback.
+  const appointment = /\b(book|bookings?|appointments?|schedule|scheduling|reschedule|availability|openings?|time slots?|available times?|available slots?|are you available|when can (?:you come|i come in)|can you come|request a visit)\b/.test(question);
+  if (appointment && /\b(cancel|cancelling|canceling|cancellation|change|move|reschedule|already booked|existing|check my|confirm my|when is my|what time is my)\b/.test(question)) {
+    return reply('For help with an existing appointment, ' + (phone ? 'call ' + phone + '.' : 'contact the team directly.'));
+  }
+  if (bookingPage && appointment && !/\b(call ?back|call me|work schedule|opening hours?|are you open|(?:dont|do not|not ready to)(?: want to)? (?:book|schedule))\b/.test(question)) {
+    return {text:'Visit our booking page to choose a time and review the details.',
+      links:[['See available times',bookingPage]]};
+  }
 
   // Exact questions outrank keywords. Match literal whole phrases, using the
   // most specific one and keeping editor order for ties. Never interpret regex.
@@ -63,7 +74,7 @@ function assistantReply(config, text) {
   }
   if (/\b(phone|your number|contact|reach you|call you)\b/.test(question)) return reply(contact);
   if (/\b(book|booking|appointments?|schedule)\b/.test(question)) {
-    return reply('I can’t book appointments. ' + (config.capture === true ? 'Type “Request a callback” to open the form.' : contact));
+    return reply((bookingPage ? '' : 'I can’t book appointments. ') + (config.capture === true ? 'Type “Request a callback” to open the form.' : contact));
   }
   if (/\b(services?|fix|repair|replace|install|what do you (do|offer)|what can you (do|help with))\b/.test(question)) {
     return reply(config.services);
