@@ -131,6 +131,7 @@ test('confirmed OneMode destination survives export, preview stays local and onl
   await site.goto('https://sample.test/');
   await site.setContent('<!doctype html><body>'+snippet+'</body>');
   await site.locator('.launcher').click();
+  assert.equal(await site.getByRole('log').getByRole('link').count(),0,'an inbox alone must not create a booking link');
   await site.getByRole('button',{name:'Request a callback'}).click();
   const form = await fillRequest(site);
   const submit = form.locator('[type=submit]');

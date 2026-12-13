@@ -1,6 +1,6 @@
 const avatars = ['builder','bot','chat','spark','trade','bolt'];
 const palette = ['#087F73','#2563EB','#5856D6','#9333EA','#DB2777','#E85232','#F59E0B','#202B3C'];
-const actions = {services:'Services', areas:'Service area', hours:'Hours', pricing:'Pricing', callback:'Callback form', question:'Ask this question'};
+const actions = {book:'Booking page', services:'Services', areas:'Service area', hours:'Hours', pricing:'Pricing', callback:'Callback form', question:'Ask this question'};
 const symbols = {wrench:'Wrench',pin:'Map pin',clock:'Clock',phone:'Phone',chat:'Chat',spark:'Sparkles',bolt:'Lightning',help:'Question'};
 const defaults = {
   business:'Summit Plumbing', title:'Summit Plumbing', avatar:'builder', photo:'',
@@ -18,11 +18,12 @@ const defaults = {
     {question:'How can I pay?',keywords:'payment, credit card, how to pay',answer:'We accept cash, checks and major credit cards.'}
   ],
   prompts:[
+    {label:'Book an appointment',icon:'clock',action:'book'},
     {label:'What services do you offer?',icon:'wrench',action:'services'},
     {label:'What areas do you serve?',icon:'pin',action:'areas'},
     {label:'Request a callback',icon:'phone',action:'callback'}
   ],
-  capture:true, askTown:false, askTime:false, endpoint:'', oneModeId:'', oneModeName:''
+  capture:true, askTown:false, askTime:false, endpoint:'', oneModeId:'', oneModeName:'', bookingUrl:''
 };
 function newAssistant(name) {
   return {...structuredClone(defaults),business:name,title:name,faqs:[],services:'',hours:'',areas:'',phone:'',pricing:'',capture:false};
@@ -31,7 +32,8 @@ function newAssistant(name) {
 function readConfig(raw) {
   function assert(ok) { if (!ok) throw new Error('Invalid Website Assistant settings. Choose a JSON backup from this editor.'); }
   assert(raw && typeof raw === 'object');
-  raw = {oneModeId:'',oneModeName:'',...raw};
+  // OneMode-hosted backups omit standalone destinations. Older drafts have no booking page.
+  raw = {endpoint:'',oneModeId:'',oneModeName:'',bookingUrl:'',...raw};
   const config = {};
   const string = (s,max) => typeof s === 'string' && s.length <= max;
   for (const [key,example] of Object.entries(defaults)) {
@@ -55,9 +57,12 @@ function readConfig(raw) {
   });
   return config;
 }
+function exportConfig(config) {
+  return {...config,bookingUrl:bookingDestination(config.bookingUrl)};
+}
 function widgetScript(config) {
-  const data = JSON.stringify(config).replaceAll('<','\\u003c');
-  const runtime = [avatarSvg, icon, assistantReply, validEndpoint, oneModeTarget, callbackForm, mountAssistant].join('\n');
+  const data = JSON.stringify(exportConfig(config)).replaceAll('<','\\u003c');
+  const runtime = [avatarSvg, icon, assistantReply, validEndpoint, bookingDestination, oneModeTarget, callbackForm, mountAssistant].join('\n');
   return `/* OneMode Website Assistant */
 (() => {
   'use strict';

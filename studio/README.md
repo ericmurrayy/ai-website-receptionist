@@ -7,7 +7,7 @@ Open **Website Assistant.html** in a browser, or open [the source editor](index.
 1. Select **Summit Plumbing** at the top of the sidebar. Choose **New assistant** to start with blank business facts, or duplicate the fictional sample. The phone layout puts the sidebar under the menu button.
 2. Enter your public services, towns, hours, phone and pricing policy in **Business info**. Replace all sample information. Use the wording visitors should see.
 3. Set your display name, avatar, color, theme, placement, opening behavior and branding in **Appearance**. The widget always identifies itself as an automated assistant.
-4. Edit the welcome and fallback messages. **Quick replies** map up to six buttons to business facts, questions or the callback form. **Knowledge base** accepts exact questions and comma-separated keyword phrases.
+4. Edit the welcome and fallback messages. **Quick replies** map up to six shortcuts to business facts, questions, the booking page or the callback form. **Knowledge base** accepts exact questions and comma-separated keyword phrases.
 5. Try an exact question, a different phrasing and a question you have no answer for. Reset the conversation and check the phone layout. Only use fictional details in the callback preview.
 6. Use **Import & export** to save a JSON backup. Browser storage belongs to this browser and location. Moving the file, opening it in another browser or clearing site data can leave you without your settings. Import creates a separate assistant.
 
@@ -24,6 +24,14 @@ The snippet contains a snapshot. To update a site, export again and replace its 
 Open **Settings → Connections → Website Assistant** in your own OneMode app. The [OneMode editor](https://onemode.app/website-assistant/) lets an owner save private drafts, publish changes to a single embed, and remove the published revision. It uses your current business for callback routing. Published settings are public. Keep private details out of the editor.
 
 To move a standalone design, open **OneMode & billing → Download settings**, then use **Import & export** in the signed-in editor. Review your business facts and prompts before publishing. The hosted editor ignores custom delivery URLs and business IDs in imports. Replace the previous standalone code with the hosted tag once. Subsequent edits go live when you publish and a visitor loads the page.
+
+### Optional online booking
+
+In **Business info → Booking page**, enter the public HTTPS address customers use to book with your business. Use a domain and path such as `https://example.com/book`. Leave out credentials, query strings, fragments and private links. The editor checks the format offline. Open the link in the preview to verify the business and destination before installing.
+
+Visitors can ask about appointments and availability. New assistants also include a **Book an appointment** shortcut. For an existing design, add or edit a quick reply and select **Booking page**. Links stay hidden until you supply a valid address. Connecting a OneMode lead inbox does not choose a booking page. After importing settings or duplicating an assistant, enter the address again.
+
+Only following a link opens the booking site. The widget adds no chat text or contact details to the address. Visitors complete their request on the booking page. For changes and cancellations the assistant directs visitors to the team. Callback requests still use their own consent form.
 
 ### OneMode leads and billing
 
@@ -55,7 +63,7 @@ Town and time are optional. The receiving service must validate the body, contro
 
 ## Review and development
 
-The original homepage and Try page used a fixed example in `site.js`. They retain that demo and now link to this editor. The new preview and the standalone widget both use `mountAssistant`. Answers are scripted. Identity and emergency questions take priority, followed by callback requests, exact FAQ matches, keyword phrases and general business facts. An unknown question uses your fallback. There is no language model, voice integration, live scheduling or dispatch in the exported widget.
+The homepage and Try page retain their fixed example in `site.js` and link to this editor. The preview and the standalone widget both use `mountAssistant`. Answers are scripted. Identity and emergency questions take priority, followed by callback requests, booking help, exact FAQ matches, keyword phrases and general business facts. An unknown question uses your fallback. The widget cannot confirm appointments or dispatch help.
 
 From the repository root, rebuild the portable file with Node.js 22 or later.
 

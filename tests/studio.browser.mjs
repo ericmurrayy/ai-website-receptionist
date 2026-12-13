@@ -121,6 +121,96 @@ test('settings backup, blank assistant, and restored settings are independent', 
   assert.equal(await page.locator('[name=title]').inputValue(),'New test');
 });
 
+test('booking is optional, stays local and links to the exact public page on mobile export', async t => {
+  const page = await openStudio(t);
+  const dialog = page.getByRole('dialog');
+  const booking = 'https://schedule.example.test/visits';
+  const field = page.locator('[name=bookingUrl]');
+  const link = page.getByRole('link', { name:'Book an appointment' });
+  await page.locator('[data-page=business]').click();
+  assert.equal(await link.count(), 0);
+  for (const invalid of ['javascript:alert(1)', '/book', 'http://example.test/book', 'https://me@example.test/',
+    'https://127.0.0.1/', 'https://[::1]/', 'https://office.local/', 'https://localhost/', 'https://example.test:8080/',
+    'https://example.test/#private', 'https://example.test/?token=private']) {
+    await field.fill(invalid);
+    assert.equal(await field.getAttribute('aria-invalid'), 'true', invalid);
+    assert.equal(await link.count(), 0, invalid);
+  }
+  async function exportSnippet() {
+    await page.locator('#install').click();
+    await dialog.getByRole('checkbox').check();
+    await dialog.locator('button[type=submit]').click();
+    const snippet = await dialog.locator('#snippet').inputValue();
+    await page.keyboard.press('Escape');
+    return snippet;
+  }
+  assert.doesNotMatch(await exportSnippet(), /token=private/);
+  await field.fill(booking);
+  assert.equal(await link.getAttribute('href'), booking);
+  assert.equal(await link.getAttribute('target'), '_blank');
+  const input = page.getByRole('textbox',{name:'Message',exact:true});
+  await input.fill('Can I book?');
+  await input.press('Enter');
+  const times = page.getByRole('link',{name:'See available times'});
+  assert.equal(await times.getAttribute('href'), booking);
+  await field.clear();
+  assert.equal(await times.count(), 0);
+  assert.equal(await link.count(), 0);
+  await field.fill(booking);
+  await page.reload();
+  assert.equal(await link.getAttribute('href'), booking);
+
+  const site = await page.context().newPage();
+  await site.setViewportSize({width:320,height:640});
+  await site.setContent('<!doctype html><body>' + await exportSnippet() + '</body>');
+  await site.locator('.launcher').click();
+  const quick = site.getByRole('link', {name:'Book an appointment'});
+  assert.equal(await quick.getAttribute('href'), booking);
+  const box = await quick.boundingBox();
+  assert.ok(box.x >= 0 && box.x + box.width <= 320);
+  const message = site.getByRole('textbox');
+  await message.fill('Can I book a visit for Sample Visitor 202-555-0117? https://other.test/');
+  await message.press('Enter');
+  const visit = site.getByRole('link',{name:'See available times'});
+  assert.equal(await visit.getAttribute('href'), booking);
+  assert.equal(await visit.getAttribute('rel'), 'noopener noreferrer');
+  await site.route(booking, route => route.fulfill({contentType:'text/html',body:'Booking fixture'}));
+  await visit.click();
+  assert.equal(site.url(), booking);
+});
+
+test('Studio accepts hosted booking prompts and requires a fresh destination after import or duplication', async t => {
+  const page = await openStudio(t);
+  const dialog = page.getByRole('dialog');
+  const hosted = await page.evaluate(() => {
+    const { endpoint, oneModeId, oneModeName, bookingUrl, ...assistant } = defaults;
+    assistant.prompts = [{label:'Choose a time',icon:'clock',action:'book'}];
+    return {version:1,assistant};
+  });
+  const link = page.getByRole('link', {name:'Choose a time'});
+  const booking = 'https://example.test/book';
+  async function restore(settings) {
+    await page.locator('[data-action=backup]').click();
+    await page.locator('#backup').setInputFiles({name:'settings.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(settings))});
+    await dialog.waitFor({state:'hidden'});
+    await page.locator('[data-page=prompts]').click();
+    assert.match(await page.locator('.item-title').innerText(), /Booking page · Hidden/);
+    assert.equal(await link.count(), 0);
+  }
+  await restore(hosted);
+  await page.locator('[data-page=business]').click();
+  await page.locator('[name=bookingUrl]').fill(booking);
+  assert.equal(await link.getAttribute('href'), booking);
+  await page.locator('#profiles').click();
+  await dialog.locator('[data-action=duplicate][data-id="1"]').click();
+  await dialog.locator('[type=submit]').click();
+  await page.locator('[data-page=business]').click();
+  assert.equal(await page.locator('[name=bookingUrl]').inputValue(), '');
+  assert.equal(await link.count(), 0);
+  hosted.assistant.bookingUrl = booking;
+  await restore(hosted);
+});
+
 test('lead capture uses the same endpoint checks before and after export and preview stays local', async t => {
   const page = await openStudio(t);
   await page.locator('[data-page=capture]').click();
