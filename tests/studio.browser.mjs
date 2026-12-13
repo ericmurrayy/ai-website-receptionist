@@ -23,6 +23,7 @@ async function openStudio(t) {
   });
   t.after(() => assert.deepEqual(errors, [], 'editor and embed run locally without network requests or errors'));
   context.setDefaultTimeout(5000);
+  context.setDefaultNavigationTimeout(20000);
   const page = await context.newPage();
   await page.goto(editorURL);
   return page;

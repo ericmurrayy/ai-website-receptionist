@@ -73,7 +73,7 @@ async function checkBusiness(page) {
 
 test('OneMode links target setup and owner billing, and connecting requires a business ID and explicit confirmation',async t=>{
   const {page,lookups,leads} = await studio(t);
-  for (const url of ['https://yesonemode.com/start?plan=pro','https://onemode.app/?tab=account&section=billing']) {
+  for (const url of ['https://onemode.app/website-assistant/','https://yesonemode.com/start?plan=pro','https://onemode.app/?tab=account&section=billing']) {
     const link = page.locator('#editor a[href="'+url+'"]');
     assert.equal(await link.isVisible(),true,url);
     assert.match(await link.getAttribute('rel'),/noopener/);

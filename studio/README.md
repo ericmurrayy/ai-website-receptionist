@@ -19,9 +19,15 @@ Select **Install widget** after you have reviewed the content and have permissio
 
 The snippet contains a snapshot. To update a site, export again and replace its existing snippet or JavaScript file. All included configuration is visible to visitors. Keep private notes, passwords, API keys and secret webhook tokens out of it. A site's content security policy must permit the chosen script, embedded styles and any configured callback destination.
 
+### Publish from an owner account
+
+Open **Settings → Connections → Website Assistant** in your own OneMode app. The [OneMode editor](https://onemode.app/website-assistant/) lets an owner save private drafts, publish changes to a single embed, and remove the published revision. It uses your current business for callback routing. Published settings are public. Keep private details out of the editor.
+
+To move a standalone design, open **OneMode & billing → Download settings**, then use **Import & export** in the signed-in editor. Review your business facts and prompts before publishing. The hosted editor ignores custom delivery URLs and business IDs in imports. Replace the previous standalone code with the hosted tag once. Subsequent edits go live when you publish and a visitor loads the page.
+
 ### OneMode leads and billing
 
-In **OneMode & billing**, select **Connect OneMode**. Paste the public business ID from the `data-tenant-id` attribute of your OneMode widget. Only the ID goes to OneMode during lookup. Check the business name and confirm the destination. Change the exported code on your site to apply the connection. Reconnect after importing or duplicating an assistant.
+For standalone code connected to onemode.app, in **OneMode & billing**, select **Connect OneMode**. Paste the public business ID from the `data-tenant-id` attribute of your OneMode widget. Only the ID goes to OneMode during lookup. Check the business name and confirm the destination. Change the exported code on your site to apply the connection. Reconnect after importing or duplicating an assistant.
 
 OneMode requires a US number and accepts up to 300 characters of job, urgency, town and callback details combined. A new request must return a lead ID. If the phone number matches an existing request, visitors are told the new details were not saved. Preview entries are never submitted.
 

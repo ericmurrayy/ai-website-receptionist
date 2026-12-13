@@ -211,9 +211,16 @@ function destination(c) {
 }
 function onemode(c) {
   return `<div class="group">
-    <div class="label">Lead inbox</div>
+    <div class="label">Publish from OneMode</div>
+    <p>Save drafts and update your installed assistant from your owner account. To move this design, download your settings, then import them in OneMode.</p>
+    ${btn('save-file','download','Download settings','outline')}
+    <a class="primary plan-link" href="https://onemode.app/website-assistant/" target="_blank" rel="noopener noreferrer">Open OneMode editor ${icon('next',16)}</a>
+    <small>After sign-in, choose Settings → Connections → Website Assistant. For a separate business address, open Settings there.</small>
+  </div>
+  <div class="group">
+    <div class="label">Lead inbox for standalone code</div>
     ${c.oneModeId ? destination(c)+btn('disconnect','close','Disconnect inbox','outline') :
-      `<p>Use your public OneMode business ID to route callback requests to the right team.</p>
+      `<p>For businesses on onemode.app, confirm the business that should receive callback requests.</p>
       ${btn('connect','leads','Connect OneMode','outline')}`}
     ${btn('goto','next','Edit callback form','plain','capture')}
   </div>
@@ -231,7 +238,7 @@ function onemode(c) {
   </div>`;
 }
 function connectInbox() {
-  modal('Connect OneMode',`<p>Find the public business ID in the <code>data-tenant-id</code> attribute of your OneMode chat embed.</p>
+  modal('Connect OneMode',`<p>For onemode.app accounts only. Find the public business ID in the <code>data-tenant-id</code> attribute of your OneMode chat embed.</p>
     ${field('workspace','OneMode business ID',{limit:36,required:true,value:'',hint:'Only this ID is sent to OneMode for lookup. Do not enter an API key.'})}`,'Check business',async ({workspace})=>{
     const id = workspace.toLowerCase();
     const target = oneModeTarget(id);
