@@ -14,6 +14,7 @@ function callbackTool({ fail = false } = {}) {
   const timers = [];
   const document = {
     addEventListener(type, listener) { listeners.set(type, listener); },
+    head: { appendChild() {} },
     body: { appendChild() {} },
     createElement(tag) {
       const children = [];

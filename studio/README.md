@@ -1,0 +1,58 @@
+# OneMode Website Assistant
+
+Open **Website Assistant.html** in a browser, or open [the source editor](index.html) from the checkout. The portable file includes fonts, icons, editor and chat code. It works offline.
+
+## Customize your first widget
+
+1. Select **Summit Plumbing** at the top of the sidebar. Choose **New assistant** to start with blank business facts, or duplicate the fictional sample. The phone layout puts the sidebar under the menu button.
+2. Enter your public services, towns, hours, phone and pricing policy in **Business info**. Replace all sample information. Use the wording visitors should see.
+3. Set your display name, avatar, color, theme, placement, opening behavior and branding in **Appearance**. The widget always identifies itself as an automated assistant.
+4. Edit the welcome and fallback messages. **Quick replies** map up to six buttons to business facts, questions or the callback form. **Knowledge base** accepts exact questions and comma-separated keyword phrases.
+5. Try an exact question, a different phrasing and a question you have no answer for. Reset the conversation and check the phone layout. Only use fictional details in the callback preview.
+6. Use **Import & export** to save a JSON backup. Browser storage belongs to this browser and location. Moving the file, opening it in another browser or clearing site data can leave you without your settings. Import creates a separate assistant.
+
+Changes save locally. Conversation history and preview requests stay in the open page. If a second tab changes the same settings, export any unsaved edits before reloading.
+
+## Install on a website
+
+Select **Install widget** after you have reviewed the content and have permission to install it. Paste the complete snippet before the closing `</body>` tag on a staging page. Alternatively, download the JavaScript file, upload it to your own web server and reference it with the separate script tag shown in the editor. Use one widget per page.
+
+The snippet contains a snapshot. To update a site, export again and replace its existing snippet or JavaScript file. All included configuration is visible to visitors. Keep private notes, passwords, API keys and secret webhook tokens out of it. A site's content security policy must permit the chosen script, embedded styles and any configured callback destination.
+
+### Callback delivery
+
+The exported widget works as a question-and-answer widget by default. To accept leads, enable **Lead capture** and supply a public HTTPS endpoint under your control. The editor checks URL format only. URLs with credentials, query strings or fragments are rejected. Duplicating an assistant clears the destination.
+
+The widget submits JSON only when a visitor explicitly consents and submits the form. It never submits the chat transcript. An example payload is shown below.
+
+```json
+{
+  "name": "Sample Visitor",
+  "phone": "(202) 555-0117",
+  "job": "Sink installation",
+  "urgency": "This week",
+  "town": "Lowell",
+  "time": "Afternoon",
+  "consent": true
+}
+```
+
+Town and time are optional. The receiving service must validate the body, control spam, handle storage and notifications, and accept JSON POST requests from the website origin. Cross-origin receivers must support the browser's OPTIONS preflight for Content-Type. Return an HTTP success response with JSON `{"ok":true}` only after recording the request. Redirects, timeouts and missing acknowledgments leave delivery unconfirmed. Test receipt, retry behavior and routing on your staging site before going live. No hosting, inbox or notification service comes with this file.
+
+## Review and development
+
+The original homepage and Try page used a fixed example in `site.js`. They retain that demo and now link to this editor. The new preview and the standalone widget both use `mountAssistant`. Answers are scripted. Identity and emergency questions take priority, followed by callback requests, exact FAQ matches, keyword phrases and general business facts. An unknown question uses your fallback. There is no language model, voice integration, live scheduling or dispatch in the exported widget.
+
+From the repository root, rebuild the portable file with Node.js 22 or later.
+
+```sh
+node studio/package.mjs "../Website Assistant.html"
+```
+
+Run the tests with Playwright and Chromium available to Node. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` to point to existing installations if needed.
+
+```sh
+node --test tests/*.mjs
+```
+
+The tests use browser fixtures and mocked delivery. They do not contact a real business or verify a live inbox.

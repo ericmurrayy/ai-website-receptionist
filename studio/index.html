@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Website Assistant · OneMode</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script src="icons.js" defer></script>
+  <script src="avatars.js" defer></script>
+  <script src="answers.js" defer></script>
+  <script src="intake.js" defer></script>
+  <script src="widget.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button id="menu" data-icon="menu" class="only-phone" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"></button>
+    <div class="brand"><img src="../favicon.svg" alt="" width="34" height="34">OneMode</div>
+    <span class="product">Website Assistant</span>
+    <div class="tools">
+      <span id="status" role="status"></span>
+      <div class="history">
+        <button id="undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled></button>
+        <button id="redo" data-icon="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled></button>
+      </div>
+      <button class="primary" id="install" data-icon="code">Install widget</button>
+    </div>
+  </header>
+  <div class="layout">
+    <div id="shade" hidden></div>
+    <aside id="sidebar" aria-label="Website Assistant settings">
+      <button id="profiles" aria-haspopup="dialog"></button>
+      <nav aria-label="Customize"></nav>
+      <div class="utilities">
+        <button data-action="backup" data-icon="folder" title="Import &amp; export">Import &amp; export</button>
+        <button data-action="help" data-icon="help" title="Help &amp; shortcuts">Help &amp; shortcuts</button>
+      </div>
+    </aside>
+    <main id="editor" tabindex="-1"></main>
+    <section class="stage" aria-label="Live preview">
+      <div class="preview-tools">
+        <strong><span class="dot"></span>Live preview</strong>
+        <div class="device">
+          <button data-icon="monitor" id="desktop" title="Desktop" aria-label="Desktop preview" aria-pressed="true"></button>
+          <button data-icon="mobile" id="mobile" title="Mobile" aria-label="Mobile preview" aria-pressed="false"></button>
+        </div>
+        <div class="preview-actions">
+          <button data-icon="reset" id="restart" aria-label="Restart conversation" title="Restart conversation"></button>
+          <button data-icon="expand" id="expand" aria-label="Expand preview" title="Expand preview" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="canvas"><div id="size"><div id="mount"></div></div></div>
+      <div class="caption" data-icon="info">Test mode · No messages are sent</div>
+    </section>
+    <div class="only-phone mobile-switch">
+      <button data-icon="settings" id="edit-tab" aria-pressed="true">Customize</button>
+      <button data-icon="eye" id="preview-tab" aria-pressed="false">Preview</button>
+    </div>
+  </div>
+  <dialog aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status"></div>
+  <input id="photo" type="file" hidden accept="image/jpeg,image/png,image/webp">
+  <input id="backup" type="file" hidden accept=".json,application/json">
+  <noscript>Enable JavaScript to customize your website assistant.</noscript>
+</body>
+</html>
