@@ -36,6 +36,7 @@ Key facts:
 - [An AI website receptionist for painting contractors](https://ericmurrayy.github.io/ai-website-receptionist/for-painters.html)
 - [An AI website receptionist for pest control companies](https://ericmurrayy.github.io/ai-website-receptionist/for-pest-control.html)
 - [An AI website receptionist for house cleaning companies](https://ericmurrayy.github.io/ai-website-receptionist/for-house-cleaning.html)
+- [AI website receptionist for Worcester, MA house cleaning companies](https://ericmurrayy.github.io/ai-website-receptionist/for-house-cleaning-worcester.html)
 
 ## Guides and tools
 - [Does the phone number on your website dial when tapped?](https://ericmurrayy.github.io/ai-website-receptionist/guide-tap-to-call-phone-number.html): A two-minute phone test for tap-to-call links, plus how to say honestly when the line is answered and when it is not.
