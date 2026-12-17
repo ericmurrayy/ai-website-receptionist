@@ -60,3 +60,5 @@ Key facts:
 
 ## Related
 - [OneMode Review Care](https://ericmurrayy.github.io/gbp-review-care/): Google review replies and Business Profile upkeep, included in OneMode Premium ($499/month)
+
+- [What Fields Should a Contractor Contact Form Have?](https://ericmurrayy.github.io/ai-website-receptionist/guide-contractor-contact-form-fields.html)
