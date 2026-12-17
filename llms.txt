@@ -22,6 +22,7 @@ Key facts:
 
 ## Industries
 - [An AI website receptionist for plumbers](https://ericmurrayy.github.io/ai-website-receptionist/for-plumbers.html)
+- [AI website receptionist for Worcester, MA plumbers](https://ericmurrayy.github.io/ai-website-receptionist/for-plumbers-worcester.html)
 - [An AI website receptionist for handyman businesses](https://ericmurrayy.github.io/ai-website-receptionist/for-handyman.html)
 - [An AI website receptionist for fence companies](https://ericmurrayy.github.io/ai-website-receptionist/for-fence.html)
 - [An AI website receptionist for gutter companies](https://ericmurrayy.github.io/ai-website-receptionist/for-gutters.html)
