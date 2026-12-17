@@ -26,6 +26,7 @@ Key facts:
 - [An AI website receptionist for fence companies](https://ericmurrayy.github.io/ai-website-receptionist/for-fence.html)
 - [An AI website receptionist for gutter companies](https://ericmurrayy.github.io/ai-website-receptionist/for-gutters.html)
 - [An AI website receptionist for chimney sweep companies](https://ericmurrayy.github.io/ai-website-receptionist/for-chimney-sweeps.html)
+- [AI website receptionist for Worcester, MA chimney sweep companies](https://ericmurrayy.github.io/ai-website-receptionist/for-chimney-sweeps-worcester.html)
 - [An AI website receptionist for locksmith companies](https://ericmurrayy.github.io/ai-website-receptionist/for-locksmiths.html)
 - [An AI website receptionist for tree service companies](https://ericmurrayy.github.io/ai-website-receptionist/for-tree-service.html)
 - [An AI website receptionist for HVAC companies](https://ericmurrayy.github.io/ai-website-receptionist/for-hvac.html)
