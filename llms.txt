@@ -62,3 +62,5 @@ Key facts:
 
 ## Related
 - [OneMode Review Care](https://ericmurrayy.github.io/gbp-review-care/): Google review replies and Business Profile upkeep, included in OneMode Premium ($499/month)
+
+- [Providence Painters](https://ericmurrayy.github.io/ai-website-receptionist/providence-painters.html): AI website chat details for painters in Providence, RI.
