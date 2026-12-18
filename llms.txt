@@ -1,6 +1,6 @@
 # OneMode Website Assistant (AI Website Receptionist)
 
-> An AI website receptionist for local trade businesses (plumbing, HVAC, electrical, roofing, garage door). The proposed setup plan describes owner-approved answers, callback fields and a proposed notification route for your website. Included in OneMode Pro (https://murrayshq.com/onemode), $299/month, month-to-month. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
+> An AI website receptionist for local trade businesses (plumbing, HVAC, electrical, roofing, garage door). The proposed setup plan describes owner-approved answers, callback fields and a proposed notification route for your website. Included in OneMode Pro (https://www.yesonemode.com/), $299/month, month-to-month. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
 
 Key facts:
 - Clearly labeled as AI; never poses as a person.
