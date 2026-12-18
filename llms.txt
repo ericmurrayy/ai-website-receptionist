@@ -44,6 +44,7 @@ Key facts:
 - [AI website receptionist for Springfield, MA roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers-springfield.html)
 - [An AI website receptionist for garage door companies](https://ericmurrayy.github.io/ai-website-receptionist/for-garage-door.html)
 - [An AI website receptionist for landscapers](https://ericmurrayy.github.io/ai-website-receptionist/for-landscapers.html)
+- [AI website receptionist for Worcester, MA landscaping companies](https://ericmurrayy.github.io/ai-website-receptionist/for-landscapers-worcester.html)
 - [An AI website receptionist for painting contractors](https://ericmurrayy.github.io/ai-website-receptionist/for-painters.html)
 - [AI website receptionist for Providence, RI painting contractors](https://ericmurrayy.github.io/ai-website-receptionist/providence-painters.html)
 - [An AI website receptionist for pest control companies](https://ericmurrayy.github.io/ai-website-receptionist/for-pest-control.html)
