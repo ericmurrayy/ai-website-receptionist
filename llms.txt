@@ -43,6 +43,7 @@ Key facts:
 - [An AI website receptionist for electricians](https://ericmurrayy.github.io/ai-website-receptionist/for-electricians.html)
 - [AI website receptionist for Providence, RI electricians](https://ericmurrayy.github.io/ai-website-receptionist/providence-electricians.html)
 - [AI website receptionist for Springfield, MA electricians](https://ericmurrayy.github.io/ai-website-receptionist/for-electricians-springfield.html)
+- [AI website receptionist for Worcester, MA electricians](https://ericmurrayy.github.io/ai-website-receptionist/for-electricians-worcester.html)
 - [An AI website receptionist for roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers.html)
 - [AI website receptionist for Providence, RI roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/providence-roofers.html)
 - [AI website receptionist for Springfield, MA roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers-springfield.html)
