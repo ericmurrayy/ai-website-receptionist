@@ -29,14 +29,16 @@ Key facts:
 - [An AI website receptionist for locksmith companies](https://ericmurrayy.github.io/ai-website-receptionist/for-locksmiths.html)
 - [An AI website receptionist for tree service companies](https://ericmurrayy.github.io/ai-website-receptionist/for-tree-service.html)
 - [An AI website receptionist for HVAC companies](https://ericmurrayy.github.io/ai-website-receptionist/for-hvac.html)
-- [Providence, RI HVAC](https://ericmurrayy.github.io/ai-website-receptionist/providence-hvac.html)
+- [AI website receptionist for Providence, RI HVAC companies](https://ericmurrayy.github.io/ai-website-receptionist/providence-hvac.html)
 - [An AI website receptionist for electricians](https://ericmurrayy.github.io/ai-website-receptionist/for-electricians.html)
-- [Providence, RI Electricians](https://ericmurrayy.github.io/ai-website-receptionist/providence-electricians.html)
+- [AI website receptionist for Providence, RI electricians](https://ericmurrayy.github.io/ai-website-receptionist/providence-electricians.html)
 - [An AI website receptionist for roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers.html)
-- [Providence, RI Roofers](https://ericmurrayy.github.io/ai-website-receptionist/providence-roofers.html)
+- [AI website receptionist for Providence, RI roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/providence-roofers.html)
+- [AI website receptionist for Springfield, MA roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers-springfield.html)
 - [An AI website receptionist for garage door companies](https://ericmurrayy.github.io/ai-website-receptionist/for-garage-door.html)
 - [An AI website receptionist for landscapers](https://ericmurrayy.github.io/ai-website-receptionist/for-landscapers.html)
 - [An AI website receptionist for painting contractors](https://ericmurrayy.github.io/ai-website-receptionist/for-painters.html)
+- [AI website receptionist for Providence, RI painting contractors](https://ericmurrayy.github.io/ai-website-receptionist/providence-painters.html)
 - [An AI website receptionist for pest control companies](https://ericmurrayy.github.io/ai-website-receptionist/for-pest-control.html)
 - [An AI website receptionist for house cleaning companies](https://ericmurrayy.github.io/ai-website-receptionist/for-house-cleaning.html)
 
@@ -61,7 +63,8 @@ Key facts:
 - [Privacy](https://ericmurrayy.github.io/ai-website-receptionist/privacy.html)
 - [Refunds](https://ericmurrayy.github.io/ai-website-receptionist/refund.html)
 
+- [AI website receptionist for Springfield, MA garage door companies](https://ericmurrayy.github.io/ai-website-receptionist/for-garage-door-springfield.html)
+
 ## Related
 - [OneMode Review Care](https://ericmurrayy.github.io/gbp-review-care/): Google review replies and Business Profile upkeep, included in OneMode Premium ($499/month)
-
-- [Providence Painters](https://ericmurrayy.github.io/ai-website-receptionist/providence-painters.html): AI website chat details for painters in Providence, RI.
+- [Pest Control in Providence, RI](https://ericmurrayy.github.io/ai-website-receptionist/providence-pest-control.html)
