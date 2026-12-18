@@ -75,11 +75,5 @@
     <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://ericmurrayy.github.io/ai-website-receptionist/providence-plumbers.html</loc>
-    <changefreq>yearly</changefreq>
-  </url>
-  <url>
-    <loc>https://ericmurrayy.github.io/ai-website-receptionist/providence-pest-control.html</loc>
-  </url>
+  <url><loc>https://ericmurrayy.github.io/ai-website-receptionist/providence-pest-control.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
 </urlset>
