@@ -41,6 +41,7 @@ Key facts:
 - [AI website receptionist for Providence, RI HVAC companies](https://ericmurrayy.github.io/ai-website-receptionist/providence-hvac.html)
 - [An AI website receptionist for electricians](https://ericmurrayy.github.io/ai-website-receptionist/for-electricians.html)
 - [AI website receptionist for Providence, RI electricians](https://ericmurrayy.github.io/ai-website-receptionist/providence-electricians.html)
+- [AI website receptionist for Springfield, MA electricians](https://ericmurrayy.github.io/ai-website-receptionist/for-electricians-springfield.html)
 - [An AI website receptionist for roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers.html)
 - [AI website receptionist for Providence, RI roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/providence-roofers.html)
 - [AI website receptionist for Springfield, MA roofing companies](https://ericmurrayy.github.io/ai-website-receptionist/for-roofers-springfield.html)
