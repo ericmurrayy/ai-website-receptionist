@@ -27,6 +27,7 @@ Key facts:
 - [An AI website receptionist for handyman businesses](https://ericmurrayy.github.io/ai-website-receptionist/for-handyman.html)
 - [AI website receptionist for Worcester, MA handyman businesses](https://ericmurrayy.github.io/ai-website-receptionist/for-handyman-worcester.html)
 - [Providence, RI Handyman](https://ericmurrayy.github.io/ai-website-receptionist/for-handyman-providence.html)
+- [AI website receptionist for Springfield, MA handyman businesses](https://ericmurrayy.github.io/ai-website-receptionist/for-handyman-springfield.html)
 - [An AI website receptionist for fence companies](https://ericmurrayy.github.io/ai-website-receptionist/for-fence.html)
 - [AI website receptionist for Worcester, MA fence companies](https://ericmurrayy.github.io/ai-website-receptionist/for-fence-worcester.html)
 - [An AI website receptionist for gutter companies](https://ericmurrayy.github.io/ai-website-receptionist/for-gutters.html)
