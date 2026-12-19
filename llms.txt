@@ -24,6 +24,7 @@ Key facts:
 - [An AI website receptionist for plumbers](https://ericmurrayy.github.io/ai-website-receptionist/for-plumbers.html)
 - [AI website receptionist for Worcester, MA plumbers](https://ericmurrayy.github.io/ai-website-receptionist/for-plumbers-worcester.html)
 - [Providence, RI Plumbers](https://ericmurrayy.github.io/ai-website-receptionist/providence-plumbers.html)
+- [AI website receptionist for Springfield, MA plumbers](https://ericmurrayy.github.io/ai-website-receptionist/for-plumbers-springfield.html)
 - [An AI website receptionist for handyman businesses](https://ericmurrayy.github.io/ai-website-receptionist/for-handyman.html)
 - [AI website receptionist for Worcester, MA handyman businesses](https://ericmurrayy.github.io/ai-website-receptionist/for-handyman-worcester.html)
 - [Providence, RI Handyman](https://ericmurrayy.github.io/ai-website-receptionist/for-handyman-providence.html)
