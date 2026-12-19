@@ -57,6 +57,7 @@ Key facts:
 - [An AI website receptionist for painting contractors](https://ericmurrayy.github.io/ai-website-receptionist/for-painters.html)
 - [AI website receptionist for Providence, RI painting contractors](https://ericmurrayy.github.io/ai-website-receptionist/providence-painters.html)
 - [AI website receptionist for Worcester, MA painting companies](https://ericmurrayy.github.io/ai-website-receptionist/for-painters-worcester.html)
+- [AI website receptionist for Springfield, MA painting companies](https://ericmurrayy.github.io/ai-website-receptionist/for-painters-springfield.html)
 - [An AI website receptionist for pest control companies](https://ericmurrayy.github.io/ai-website-receptionist/for-pest-control.html)
 - [AI website receptionist for Worcester, MA pest control companies](https://ericmurrayy.github.io/ai-website-receptionist/for-pest-control-worcester.html)
 - [An AI website receptionist for house cleaning companies](https://ericmurrayy.github.io/ai-website-receptionist/for-house-cleaning.html)
